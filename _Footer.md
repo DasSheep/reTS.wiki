@@ -1,0 +1,1 @@
+reTS is an independent fan project, not affiliated with or endorsed by Electronic Arts. Tiberian Sun, Firestorm, Red Alert 2 and Yuri's Revenge were created by Westwood Studios ([credits](https://rets.dassheep.tech/credits)). reTS ships no game code or assets. [Legal notice](https://rets.dassheep.tech/legal).
