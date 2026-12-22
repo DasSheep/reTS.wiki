@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine (the same code reads the installed game's archive headers). **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); in the original game their key, RSA, Blowfish and header-reading code are identical to Tiberian Sun's, so the scheme is the same. Whether any particular installed archive is encrypted is a property of the archive, not of the engine, and is not claimed here.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine (the same code reads the installed game's archive headers). **Red Alert 2 and Yuri's Revenge** use the same code in the reTS engine; in the original game their key, RSA, Blowfish and header-reading code are identical to Tiberian Sun's, so the scheme is the same. Whether any particular installed archive is encrypted is a property of the archive, not of the engine, and is not claimed here.*
 
 A MIX archive (see [MIX archives and filename resolution](MIX-archives-and-filename-resolution)) can ship with its **header and file index encrypted** while the **body stays in the clear**. This page documents what is encrypted, the two-layer key scheme, and the numbers needed to decode it. Only the **read (decrypt) path** is described.
 
@@ -74,7 +74,7 @@ Each of the `count` entries is **12 bytes**, sorted by their id as a **signed** 
 ## Version notes
 
 - **Tiberian Sun and Firestorm.** Implemented in the reTS engine. No separate retail comparison of the cipher itself is recorded; the engine's comparisons cover what is rendered and simulated from archives it mounted through this code.
-- **Red Alert 2 and Yuri's Revenge.** Not yet in the reTS engine. The original game has, for both, the same key text, RSA routine, Blowfish routine and header reader as Tiberian Sun, so the scheme is expected to be identical; this is not yet confirmed against running those games.
+- **Red Alert 2 and Yuri's Revenge.** The reTS engine reads their archives through the same code. The original game has, for both, the same key text, RSA routine, Blowfish routine and header reader as Tiberian Sun, so the scheme is the same. No separate comparison of the cipher is recorded for them either.
 
 ## What this page does not claim
 

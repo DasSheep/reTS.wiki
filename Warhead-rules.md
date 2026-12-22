@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for rules loading yet; Firestorm differs only in which rules files are layered). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5); their key lists and defaults below are confirmed for those games, the value readers and layering are not yet confirmed for them.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for rules loading yet; Firestorm differs only in which rules files are layered). **Red Alert 2** and **Yuri's Revenge** are implemented for the keys and defaults below, which are confirmed for those games; nothing has been compared with the original, and the layering of their rules files is not covered here.*
 
 This page covers how a warhead section such as `[HE]` becomes a warhead definition: the readers that turn text into numbers, the `Verses=` list, how several rules files stack, and which keys each game supports. How the values are used in a hit is on [Damage pipeline](Damage-pipeline).
 
@@ -100,7 +100,7 @@ These win over any value the mods set for `[ARTYHE]` and are applied on every pa
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (milestone M5). Confirmed for those games:
+Every key below is read by the reTS engine; a key being read does not mean all of its effect is implemented. Confirmed for those games:
 
 - `Verses` has **11** entries in both games, with a default of 100% for each.
 - The splash control is **`CellSpread`**, a decimal in cells (default 0), not Tiberian Sun's integer `Spread`. Also read in both: `CellInset`, `PercentAtMax` (default 1.0), `CausesDelayKill`, `DelayKillFrames` (5), `DelayKillAtMax` (1.0), `CombatLightSize`, `WallAbsoluteDestroyer`, `Sonic`, `CLDisableRed/Green/Blue`, `MindControl`, `IvanBomb`, `ElectricAssault`, `Parasite`, `Temporal`, `BombDisarm`, `Paralyzes`, `Culling`, `MakesDisguise`, `NukeMaker`, `Radiation`, `PsychicDamage`, `Bullets`, `ShakeXlo/Xhi/Ylo/Yhi`, as well as the keys Tiberian Sun has, except the web and limpet keys (`Webby`, `WebDuration`, `WebDurationVariation`, `WebRadius`, `LimpetFactor`), which RA2 and YR do not read.

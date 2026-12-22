@@ -26,9 +26,13 @@ and **skip themselves, passing, when it is not set**. Because skipped tests pass
 a green run without `RETS_TS_DIR` proves much less. Check the output for
 "skipping" lines.
 
+Red Alert 2 and Yuri's Revenge tests (the files named `ra2_*.rs`) work the same
+way with `RETS_RA2_DIR`: a folder that holds both `RA2.MIX` and `RA2MD.MIX`.
+
 ```sh
 # Linux and macOS
 RETS_TS_DIR="/path/to/Tiberian Sun" cargo test --release -p rets-engine
+RETS_RA2_DIR="/path/to/Red Alert 2" cargo test --release -p rets-engine --test ra2_content
 
 # Windows (PowerShell)
 $env:RETS_TS_DIR = "C:\Games\Tiberian Sun"
@@ -73,6 +77,8 @@ commands run the same tests.
 
 These tests compare the engine with measurements taken from the original game.
 They are the evidence behind the milestone states on [Status](https://rets.dassheep.tech/status).
+The exact results so far are for Tiberian Sun and Firestorm. The same kinds of
+check are set up for Red Alert 2 and Yuri's Revenge, and none matches exactly yet.
 
 | Check | What is compared |
 |---|---|
@@ -118,6 +124,7 @@ python3 tools/native/coverage.py check           # what CI runs: fail on regress
 python3 tools/native/coverage.py check --strict  # also fail if generated files are stale
 python3 tools/native/coverage.py show missing    # list tracked behaviours still missing
 python3 tools/native/coverage.py show M4         # one milestone
+python3 tools/native/coverage.py --game ra2 update  # the same commands for Red Alert 2 and Yuri's Revenge
 ```
 
 `check` fails when a behaviour that was ported loses its citation, when a

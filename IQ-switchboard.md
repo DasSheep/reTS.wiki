@@ -1,10 +1,10 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** —
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** —
 implemented in the reTS engine, with two rungs not yet wired (`ContentScan`,
 `Aircraft`; see below). Both games use the same code path; no Firestorm-specific
-difference is known. **Red Alert 2 and Yuri's Revenge** — not in the reTS engine
-yet (planned milestone M5); the original game shows the same block and the
-same readers, with the small differences listed at the end, not yet confirmed
-in play. Nothing here has been compared against the original game running side
+difference is known. **Red Alert 2 and Yuri's Revenge** — partly
+implemented: the block is read, and some of its rungs are used so far. The
+original games have the same block and readers, with the small differences
+listed at the end. Nothing here has been compared against the original game running side
 by side.*
 
 `[IQ]` in the rules file is the AI-autonomy ladder. Each house has an IQ number;
@@ -68,16 +68,18 @@ All checks are "house IQ >= rung" unless noted.
 - A defeated computer house whose IQ equals `MaxIQLevels` makes the computer
   houses go "paranoid" (see [House alliances](House-alliances)).
 - Playing back a recording turns a human slot over to the computer at
-  `MaxIQLevels`; the reTS engine has no recordings yet.
+  `MaxIQLevels`.
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (planned milestone M5). The reference
-both games have the same eleven keys with the same built-in defaults
+Partly implemented in the reTS engine: all eleven keys are read; the production,
+repair/sell, guard-area and harvester rungs and the sell-back test are used, and
+the super weapon, crush, scatter and content scan rungs are not yet. In the
+original, both games have the same eleven keys with the same built-in defaults
 and the same readers for production, super weapons, repair/sell, sell-back
 (tech level, not IQ), guard-area, crush, scatter, content scan and harvester,
 and likewise no reader for `Aircraft`. Differences seen (not yet
-confirmed in play):
+compared in play):
 
 - A second harvester path: when the house has no refinery type to build, or in
   the alternate branch, the limit comes from per-difficulty rules

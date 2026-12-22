@@ -6,7 +6,7 @@
 cargo run --release -p rets-game -- <game dir> [MAP.MAP] [options]
 ```
 
-`<game dir>` is the folder of an installed Tiberian Sun or Firestorm (see [Content loading](Content-loading)). The binary needs the `window` feature, which is on by default; the `control` feature (also default) builds in `--control`.
+`<game dir>` is the folder of an installed Tiberian Sun, Firestorm, Red Alert 2 or Yuri's Revenge (see [Content loading](Content-loading)). The binary needs the `window` feature, which is on by default; the `control` feature (also default) builds in `--control`.
 
 ### Command-line options
 
@@ -14,7 +14,7 @@ The usage string in `main.rs` is exactly:
 
 ```
 usage: rets-game <game dir> [MAP.MAP] [--size WxH] [--seed N] [--speed 0..6] [--solo | --skirmish]
-  [--game ts|firestorm] [--hidden] [--mute | --no-sound] [--frames N]
+  [--game ts|firestorm|ra2|yr] [--hidden] [--mute | --no-sound] [--frames N]
   [--record FILE | --play FILE] [--port N] [--at ADDRESS[:PORT]]... [--control FILE]
 ```
 
@@ -27,7 +27,8 @@ usage: rets-game <game dir> [MAP.MAP] [--size WxH] [--seed N] [--speed 0..6] [--
 | `--speed 0..6` | Game speed in ticks per frame; clamped to 0..6. Default comes from the options (3). `0` runs as fast as possible; with `--play` it plays a recording as fast as it can. See [Game loop and determinism](Game-loop-and-determinism). |
 | `--solo` | With a map: a campaign-style (normal) game. |
 | `--skirmish` | With a map: a skirmish game. Without a map: opens the skirmish setup instead of the main menu. |
-| `--game ts` / `--game firestorm` | Start on that game's own menu instead of the choice between the two. Any other value is a usage error. |
+| `--game ts` / `--game firestorm` | Start on that game's own menu instead of the choice between the two. |
+| `--game ra2` / `--game yr` | Start Red Alert 2 or Yuri's Revenge. They have their own window code (`src/ra2win.rs`) and host (`src/ra2host.rs`), and use only some of the options; see [Running the game](Running-the-game). The rest of this page describes Tiberian Sun and Firestorm. Any other value is a usage error. |
 | `--hidden` | Keep the window off the desktop; the program exits when a game has been played. |
 | `--mute` | Open the sound device but give it silence. |
 | `--no-sound` | Do not open a sound device. |

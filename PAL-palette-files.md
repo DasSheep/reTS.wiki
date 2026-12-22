@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm**. The file format, the load-time expansion, the 16-bit intensity tables and the lighting-tint tables are implemented in the reTS engine; the terrain, object and overlay rendering built on them is compared against the original game's output (see the engine's retail comparisons for terrain, overlays, buildings, units and lighting). The 8-bit (paletted) shadow and intensity tables below are confirmed from the original game but are **not used by the reTS engine**, which draws 16-bit surfaces only. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5) and their palette machinery has **not yet been confirmed** for this page.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm**. The file format, the load-time expansion, the 16-bit intensity tables and the lighting-tint tables are implemented in the reTS engine; the terrain, object and overlay rendering built on them is compared against the original game's output (see the engine's retail comparisons for terrain, overlays, buildings, units and lighting). The 8-bit (paletted) shadow and intensity tables below are confirmed from the original game but are **not used by the reTS engine**, which draws 16-bit surfaces only. **Red Alert 2 and Yuri's Revenge** are implemented with the same load-time expansion and 16-bit drawing; the differences known are listed under *Version notes*, and nothing has been compared with the original.*
 
 A `.pal` file holds a 256-colour palette. The file is trivial; what matters is the exact expansion the engine applies when it loads one, and the lookup tables it builds on top of the loaded palette.
 
@@ -71,7 +71,7 @@ Map lighting and ion storms use a converter whose intensity levels are rebuilt w
 ## Version notes
 
 - **Tiberian Sun and Firestorm.** Expansion, 16-bit tables and tint tables as above (implemented). 8-bit tables from the original game.
-- **Red Alert 2 and Yuri's Revenge.** Not in the reTS engine. Not yet confirmed that their palette load and tables match; both are expected to use 6-bit palettes but this page does not claim the rest.
+- **Red Alert 2 and Yuri's Revenge.** Implemented in the reTS engine. Palettes are 6-bit and expand by the same shift of 2 bits. One difference is known: with 75% translucency these games ignore the two flags that make drawing depend on the alpha buffer being zero or not, and draw plainly. No comparison with the original exists yet.
 
 ## What this page does not claim
 

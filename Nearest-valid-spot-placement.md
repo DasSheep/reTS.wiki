@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for this routine yet). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5); they are confirmed to have the same scan, cap and selection, plus two extra options described under [Version differences](#version-differences).*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for this routine yet). **Red Alert 2** and **Yuri's Revenge** are partly implemented: the engine has the ring scan, the cap and the selection, not the two extra options; they are confirmed to have the same scan, cap and selection, plus two extra options described under [Version differences](#version-differences).*
 
 When the engine needs a free cell near some place (scattering a unit off an occupied cell, finding an exit cell for a produced unit, resolving a rally point, landing an aircraft, placing a unit that left a tunnel, and so on) it does not plan a route. It runs a **nearest-valid-spot search**: square rings expand outward from an origin cell, every candidate goes through a filter chain, and one cell is chosen from what was collected. Community tools call this `NearByLocation`.
 
@@ -69,7 +69,7 @@ Collected candidates are split, in collection order, into **visible** cells and 
 
 **Must-be-buildable option.** Also requires that the footprint area be buildable.
 
-Neither option exists in Tiberian Sun or Firestorm, and the reTS engine does not implement them. Whether the Red Alert 2 / Yuri's Revenge callers change any default is not yet confirmed.
+Neither option exists in Tiberian Sun or Firestorm. The reTS engine runs the search for Red Alert 2 and Yuri's Revenge without them, and some callers still use a simpler search. Whether the Red Alert 2 / Yuri's Revenge callers change any default is not yet confirmed.
 
 ## Not covered
 

@@ -1,9 +1,10 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** —
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** —
 the reTS engine reads the player's handle, side and colour from `SUN.INI` for
 the skirmish setup screen; it does not write anything back yet. **Red Alert 2
-and Yuri's Revenge** — not in the reTS engine yet (planned milestone M5); the
-options block described below is confirmed for those games, with the
-differences between the two games noted, and is not yet confirmed in play.
+and Yuri's Revenge** — have a working skirmish setup screen in the reTS engine, but
+it does not read or write the options block described below, so choices are not
+remembered yet. The block is confirmed for those games, with the differences
+between the two noted.
 Nothing here has been compared against the original game running side by side.*
 
 When you close a setup screen the original games write your choices to their
@@ -37,7 +38,8 @@ difference is known.
 
 ## Red Alert 2 and Yuri's Revenge: one options block per screen
 
-Not yet implemented in the reTS engine. Both games
+Not yet implemented in the reTS engine: its setup screen starts from defaults each
+time. In the original, both games
 keep one copy of the same options block for each of three setup contexts, in
 the game's settings INI (`RA2.INI` for Red Alert 2, `RA2MD.INI` for Yuri's
 Revenge):

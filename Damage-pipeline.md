@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for damage yet). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5). Their warhead stage and armor stage are confirmed and described under [Red Alert 2 and Yuri's Revenge](#red-alert-2-and-yuris-revenge); they differ from Tiberian Sun.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for damage yet). **Red Alert 2** and **Yuri's Revenge** are implemented for the two stages described here, without a comparison with the original. Their warhead stage and armor stage are confirmed and described under [Red Alert 2 and Yuri's Revenge](#red-alert-2-and-yuris-revenge); they differ from Tiberian Sun.*
 
 A hit turns into a health change through a fixed sequence of stages. Several stages convert a floating-point value to an integer by **truncating toward zero**, so the order matters: swapping two stages that look interchangeable can change the final integer.
 
@@ -53,11 +53,11 @@ The result of the hit is one of none, light, yellow, red, or destroyed; it drive
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (milestone M5). Confirmed for those games:
+The two stages below are implemented in the reTS engine; no comparison with the original exists yet. Confirmed for those games:
 
 - **Warhead stage.** Damage falls off **linearly** from full at the impact to `PercentAtMax` of it at distance `CellSpread × 256` leptons (applied only when `PercentAtMax` is not 1 and the spread is not 0), is raised to 0 if negative, is multiplied by the Verses entry and truncated, and is capped at `MaxDamage` (`>=` check). There is no step division, no "at least 1 against 0% Verses" rule and no `MinDamage` floor. Healing keeps the 8-lepton rule.
 - **Armor stage.** Damage is divided by the house/type armor bias and truncated, then divided by `VeteranArmor` itself (not `VeteranArmor + 1`) when the target has the armor ability, raised to at least 1, with the same type-immune rule. After that, Iron Curtain and warp-out immunity zero the damage, as do radiation and psychic warheads against immune types.
-- Whether the firing-side multipliers are identical, and the exact yellow/red rule, are not yet confirmed for RA2/YR.
+- Whether the firing-side multipliers are identical is not yet confirmed for RA2/YR.
 
 Firestorm uses the Tiberian Sun pipeline unchanged.
 

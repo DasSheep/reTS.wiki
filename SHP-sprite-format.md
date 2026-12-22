@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine, which draws buildings, units, infantry, aircraft, overlays and terrain objects from these files; those renders are compared against the original game (see the engine's retail comparisons for objects, overlays and animations). **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); the original game for both declares the same header and 24-byte record, so the container is expected to be the same, but their decode and draw paths have not been confirmed here. Yuri's Revenge also wraps shapes in a load-on-demand reference object in memory, which this page does not describe.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine, which draws buildings, units, infantry, aircraft, overlays and terrain objects from these files; those renders are compared against the original game (see the engine's retail comparisons for objects, overlays and animations). **Red Alert 2 and Yuri's Revenge** are drawn from these files in the reTS engine through the same reader; the original game for both declares the same header and 24-byte record. Their pictures have not been compared exactly with the original yet. Yuri's Revenge also wraps shapes in a load-on-demand reference object in memory, which this page does not describe.*
 
 SHP is the engine's paletted-sprite container. Infantry, projectiles, UI pips, cameos and many animations are SHP files: a canvas size, a directory of frames, and per-frame pixel data that is either raw palette indices or a run-length-encoded scanline stream. Every pixel is one 8-bit palette index; the file holds no colour data beyond one stand-in colour per frame. This page describes the **TS-era variant** shipped with Tiberian Sun and Firestorm. It differs from the older Tiberian Dawn / Red Alert 1 shape format.
 
@@ -96,7 +96,7 @@ A `DataOffset` of **0** marks an empty frame; it is a null marker, not an offset
 ## Version notes
 
 - **Tiberian Sun and Firestorm.** All of the above is implemented. No difference between the two games in the container was found.
-- **Red Alert 2 and Yuri's Revenge.** The original game declares, for both, the same header, record and flag bits as Tiberian Sun. Not yet confirmed: how their draw paths treat the flags and transparency, since neither game is in the reTS engine yet.
+- **Red Alert 2 and Yuri's Revenge.** The original game declares, for both, the same header, record and flag bits as Tiberian Sun. The reTS engine reads and draws both games' files with the same container code. Not yet confirmed: that their drawing treats the flags and transparency exactly as the original does.
 
 ## What this page does not claim
 

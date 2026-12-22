@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine; maps loaded through these sections (temperate, snow and Firestorm terrain, and the overlay types of the shipped maps) render the same as the original game in the engine's retail comparisons. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); the original game shows the same section names, the same record layout and the same two codecs for them, so this page is expected to hold there, but that is not yet confirmed by running them.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm**, implemented in the reTS engine; maps loaded through these sections (temperate, snow and Firestorm terrain, and the overlay types of the shipped maps) render the same as the original game in the engine's retail comparisons. **Red Alert 2 and Yuri's Revenge** load their maps through these sections in the reTS engine too; the original game shows the same section names, the same record layout and the same two codecs for them, so this page holds there. Their drawn terrain has not been compared exactly with the original yet.*
 
 A map file stores its terrain and its overlay layer as base64 text inside three INI sections: `[IsoMapPack5]`, `[OverlayPack]` and `[OverlayDataPack]`. Each section is a compressed binary blob in base64, split across numbered keys. This page describes the chain that turns that text back into cell data and the shape of the decompressed bytes.
 
@@ -113,7 +113,7 @@ All fields are little-endian. The Tiberian Sun and Firestorm loader reads all 11
 ## Differences between games
 
 - **Tiberian Sun vs Firestorm.** Same sections, codecs and record. Firestorm's extra terrain comes through the theater's tile sets and insert table, not through a different format.
-- **Red Alert 2 / Yuri's Revenge.** The original game uses, for both, the same five section names, the same 11-byte `IsoMapPack5` record, the same `NewINIFormat > 1` gate for the overlay sections, and its LCW, LZO, chunk and base64 code is line-for-line the same as Tiberian Sun's. Not yet confirmed: anything about how their maps behave when run, since neither game is in the reTS engine yet.
+- **Red Alert 2 / Yuri's Revenge.** The original game uses, for both, the same five section names, the same 11-byte `IsoMapPack5` record, the same `NewINIFormat > 1` gate for the overlay sections, and its LCW, LZO, chunk and base64 code is line-for-line the same as Tiberian Sun's. The reTS engine loads and plays maps of both games this way; their drawn terrain has not been compared exactly with the original yet.
 
 ## What this page does not claim
 

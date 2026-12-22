@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine, and terrain, overlays, buildings, units, aircraft and effects drawn through this projection were compared pixel for pixel with the original on whole maps and action scenes. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5). For them, a 60 by 30 pixel tile diamond and the same 104-lepton level height are confirmed; their height-lift threshold, margins and inverse matrix are **not yet confirmed**. Firestorm uses the Tiberian Sun values unchanged.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine, and terrain, overlays, buildings, units, aircraft and effects drawn through this projection were compared pixel for pixel with the original on whole maps and action scenes. **Red Alert 2 and Yuri's Revenge** are implemented with their own values: a 60 by 30 pixel tile diamond, the same 104-lepton level height, and the threshold, margins and inverse matrix given [below](#red-alert-2-and-yuris-revenge). Their pictures have not been compared exactly with the original yet. Firestorm uses the Tiberian Sun values unchanged.*
 
 This page covers the coordinate math between world coordinates and the tactical view's pixels: projecting a world position to a pixel, lifting it by its height, deciding whether it is on screen, mapping a pixel back to the ground, and how the view position is kept inside the map. It does not cover draw order (see [Draw layers](Draw-layers-and-Y-order)), shroud or fog, or input handling.
 
@@ -75,12 +75,22 @@ A trigger can send the view to a place on the map at one of five speeds. Each fr
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not in the reTS engine yet. Red Alert 2 and Yuri's Revenge are confirmed to use a **60 by 30** tile diamond and the same 104-lepton level height. If the Tiberian Sun formula were carried over with those sizes, the height scale would come to about 0.1435 and the margins to 360 by 180 pixels, but the projection behaviour is not confirmed for them, so the earlier values on this page for these games (threshold, margins, matrix) are not confirmed and have been removed. Save and load handling of the view's matrix is not covered for any game.
+Implemented in the reTS engine; both games use the same values. The formulas are those of Tiberian Sun with these numbers:
+
+| Value | Red Alert 2 and Yuri's Revenge |
+|---|---|
+| Tile diamond | 60 by 30 pixels |
+| Level height | 104 leptons, 15 pixels on screen |
+| Height lift | about 0.1435 pixels per lepton, rounded, plus one more pixel from 728 leptons (seven levels) up |
+| On-screen margin | 360 pixels left and right, 180 above and below (six tiles) |
+| Pixel back to leptons | `x = 4.2667 * px + 8.5334 * py`, `y = -4.2667 * px + 8.5334 * py`, in single precision |
+
+No picture has been compared exactly with the original yet. Save and load handling of the view's matrix is not covered for any game.
 
 ## What this page does not claim
 
 - Draw order, dirty rectangles, shroud or fog, and scrolling by edge pan or keyboard.
-- Any value for Red Alert 2 or Yuri's Revenge beyond the tile size and level height above.
+- Any value for Red Alert 2 or Yuri's Revenge beyond those in the table above.
 
 ## Corrections
 

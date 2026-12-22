@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine; scenes rendered from it (units, buildings, aircraft, effects, bridges) were compared pixel for pixel with the original, which exercises this draw order. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5). For them the same layer list and the same queue behaviour are confirmed, with a different default sort key and a different default layer rule, described below. Their per-object overrides are not yet confirmed.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine; scenes rendered from it (units, buildings, aircraft, effects, bridges) were compared pixel for pixel with the original, which exercises this draw order. **Red Alert 2 and Yuri's Revenge** are partly implemented: the five layers and the sorted ground layer are in the engine, not every object type's own layer rule is. For them the same layer list and the same queue behaviour are confirmed, with a different default sort key and a different default layer rule, described below. Their per-object overrides are not yet confirmed.*
 
 Before the tactical view draws a frame, every visible object sits in one of a few display layers, and one of those layers, the **ground layer**, is kept in depth order by a per-object sort key. This page covers which layer an object goes in, how objects are inserted and kept sorted, and the order the layers are drawn in. It does not cover the pixel drawing of each object.
 
@@ -53,7 +53,7 @@ For both, the same five layer values, the same submit and sorted-insert behaviou
 - The **default Y sort value** is the render position's **Y plus its X**, not Y alone, which matches the wider isometric view of those games.
 - The **default layer** is ground for anything not in the air, air or top for an object in the air by whether its height is below `[General] JumpjetCruiseHeight`, instead of Tiberian Sun's 0.6 times `FlightLevel` rule.
 
-Whether individual object classes in Red Alert 2 and Yuri's Revenge override these in the same way as in Tiberian Sun is not yet confirmed. Neither game is in the reTS engine yet.
+Whether individual object classes in Red Alert 2 and Yuri's Revenge override these in the same way as in Tiberian Sun is not yet confirmed. The reTS engine draws both games with these layers and the Y plus X sort value; the layer rules of several object types are still to come, and no picture has been compared with the original.
 
 ## What this page does not claim
 

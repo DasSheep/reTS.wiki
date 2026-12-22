@@ -5,9 +5,11 @@ and the catalog of capabilities behind the tools, as of 2026-12-14. The source i
 pre-release (see [Build from source](Build-from-source)), so there
 is no prebuilt server yet.
 
-*Last verified against the current engine: 2026-12-14. The catalog covers
-Tiberian Sun and Firestorm; Red Alert 2 and Yuri's Revenge are not in the engine
-yet.*
+*Last verified against the current engine: 2026-12-14 (Red Alert 2 and Yuri's
+Revenge: 2026-12-22). The capabilities that read or order a loaded world cover Tiberian
+Sun and Firestorm only. Red Alert 2 and Yuri's Revenge can be opened and played
+through `shell_start` with `game` set to `ra2` or `yr` (use 800x600 or larger);
+the world capabilities do not reach them, and they play no recordings.*
 
 ## Four tools, not one per system
 

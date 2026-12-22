@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); the same rounding mode is confirmed for them at startup, has an identical countdown timer definition and the same 15-frames-per-second constant. Anything else about those two games is not yet confirmed.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine. **Red Alert 2 and Yuri's Revenge** run on the same arithmetic and timers in the reTS engine; the same rounding mode is confirmed for them at startup, has an identical countdown timer definition and the same 15-frames-per-second constant. Anything else about those two games is not yet confirmed.*
 
 Three low-level primitives sit underneath most of the simulation: the rounding mode of all floating-point arithmetic, the rounded rescaling of direction values between bit widths, and the countdown timers that gameplay measures in **frames** rather than wall-clock seconds. None of these are configurable through INI. They are documented here because higher-level systems (damage, distance, facing, mission timers) inherit their exact rounding and edge behavior.
 
@@ -13,7 +13,7 @@ This has visible consequences for formulas that look exact on paper:
 
 Because a modern Rust program cannot switch the processor's rounding mode, the reTS engine reproduces this by computing each step normally, recovering the exact rounding error, and stepping the result one representable value toward zero when the nearest answer lay further from zero than the true one. Results are bit-identical to a truncating processor. The reTS engine uses these truncating operations wherever a result is truncated to an integer or kept across frames; steps that are exact anyway (small integer sums and products) are left alone.
 
-Red Alert 2 and Yuri's Revenge are confirmed to set the same truncating mode at startup, so the same rule is expected there; this has not been exercised in the reTS engine.
+Red Alert 2 and Yuri's Revenge are confirmed to set the same truncating mode at startup, and the reTS engine uses the same truncating operations for them.
 
 ## Approximate math functions
 
@@ -75,7 +75,7 @@ Tiberian Sun, Firestorm, Red Alert 2 and Yuri's Revenge all use the same timer d
 
 - That every timer *consumer* (each ability, reload, or build-queue clock) is documented here. This page covers the shared primitives.
 - Any particular real-time frame rate for a whole game; that comes from the speed setting.
-- That Red Alert 2 and Yuri's Revenge behave the same beyond what is stated above. They are not in the reTS engine yet.
+- That Red Alert 2 and Yuri's Revenge behave the same beyond what is stated above.
 
 ## Corrections
 

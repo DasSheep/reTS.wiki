@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for this system yet). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5). For them, the spot indexer, the occupancy flag bits, the owner stamp and its reset rule, and the deck-versus-ground choice were confirmed and match Tiberian Sun; the cell-entry verdicts have not been compared and are not yet confirmed.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for this system yet). **Red Alert 2** and **Yuri's Revenge** are partly implemented: spots, flags and the choice of a free spot are in the engine, the cell-entry verdicts of units and infantry are incomplete. For them, the spot indexer, the occupancy flag bits, the owner stamp and its reset rule, and the deck-versus-ground choice were confirmed and match Tiberian Sun; the cell-entry verdicts have not been compared and are not yet confirmed.*
 
 Every cell keeps a record of what is standing on it. Pathfinding, unit placement and movement read it before anything moves, deploys or builds. A cell has two such records: one for the ground, and one for a **bridge deck** over it.
 
@@ -92,7 +92,7 @@ The test walks the occupant chain of the relevant layer and keeps the worst verd
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (milestone M5). In the original RA2/YR the spot indexer, the 60-lepton centre test, the spot-bit layout, terrain bits, owner write and the 0x1C reset rule, and the height-only clear test are the same as Tiberian Sun. The per-mover cell-entry verdict chains for RA2/YR are not yet confirmed here. Firestorm is the same as Tiberian Sun for everything on this page.
+Partly implemented in the reTS engine: the spot indexer, the closest-free-spot choice and the clear-to-move and clear-to-build tests are in; the unit and infantry cell-entry verdicts have gaps. In the original RA2/YR the spot indexer, the 60-lepton centre test, the spot-bit layout, terrain bits, owner write and the 0x1C reset rule, and the height-only clear test are the same as Tiberian Sun. The per-mover cell-entry verdict chains for RA2/YR are not yet confirmed here. Firestorm is the same as Tiberian Sun for everything on this page.
 
 ## Corrections
 

@@ -1,17 +1,19 @@
-`rets-game` opens a window over the native engine and plays Tiberian Sun and
-Firestorm from your own game folder. This page lists what the folder must
+`rets-game` opens a window over the native engine and plays Tiberian Sun,
+Firestorm, Red Alert 2 or Yuri's Revenge from your own game folder. This page lists what the folder must
 contain, every command-line option the program accepts, the environment
 variables read by the tools and tests, and where the game writes files.
 
 reTS ships no game assets. You need your own install of Tiberian Sun
-(optionally with Firestorm). Red Alert 2 and Yuri's Revenge are not in the
-engine yet. See [Status](https://rets.dassheep.tech/status).
+(optionally with Firestorm), Red Alert 2 or Yuri's Revenge. The last two are an
+early preview; see [Status](https://rets.dassheep.tech/status).
 
 ## The game folder
 
 The first argument is the folder that holds the installed game: the folder with
-`TIBSUN.MIX`. The engine mounts archives from it in the original game's startup
+`TIBSUN.MIX`, `RA2.MIX` or `RA2MD.MIX`. The engine mounts archives from it in the original game's startup
 order.
+
+### Tiberian Sun and Firestorm
 
 | Needed | Files |
 |---|---|
@@ -23,13 +25,26 @@ order.
 If a required archive is missing, the engine reports it by name. The game
 reads `SUN.INI` from the same folder for the player's options.
 
+### Red Alert 2 and Yuri's Revenge
+
+| Needed | Files |
+|---|---|
+| Red Alert 2 | `RA2.MIX`, `LANGUAGE.MIX`, `MULTI.MIX`, `MAPS*.MIX`, and `RA2.INI` if you have one. `THEME.MIX` (music) and `MOVIES*.MIX` (films) are optional. |
+| Yuri's Revenge | The Red Alert 2 archives above, plus `RA2MD.MIX`, `LANGMD.MIX`, `MULTIMD.MIX`. `MAPSMD*.MIX`, `THEMEMD.MIX` and `MOVMD*.MIX` are used when present. |
+
+The other archives the engine names, such as `CONQUER.MIX` and `LOCAL.MIX`, are
+packed inside these. The full order is under
+[Content loading](Content-loading#red-alert-2-and-yuris-revenge).
+
 ## Command line
 
 ```text
 rets-game <game dir> [MAP.MAP] [--size WxH] [--seed N] [--speed 0..6]
-          [--solo | --skirmish] [--game ts|firestorm] [--hidden]
+          [--solo | --skirmish] [--game ts|firestorm|ra2|yr] [--hidden]
           [--mute | --no-sound] [--frames N] [--record FILE | --play FILE]
-          [--port N] [--at ADDRESS[:PORT]]... [--control FILE]
+          [--port N] [--at ADDRESS[:PORT]]... [--relay SERVER --party CODE]
+          [--classic] [--language DIR] [--translation DIR] [--vector-text]
+          [--tabbed] [--control FILE] [--overlay]
 ```
 
 The game folder is required and must come first. A second argument that does
@@ -45,7 +60,7 @@ usage line and exits.
 | `--speed` | `0` to `6` | Game speed; values outside the range are clamped. With a map given it sets the game speed. `0` runs as fast as possible. |
 | `--solo` | none | Treat the map as a solo (campaign style) game. |
 | `--skirmish` | none | Start with the skirmish setup instead of the main menu. With a map, run it as a skirmish. |
-| `--game` | `ts` or `firestorm` | Begin on that game's own menu instead of the choice between the two. |
+| `--game` | `ts`, `firestorm`, `ra2` or `yr` | Begin on that game's own menu. Without it the program offers the choice between Tiberian Sun and Firestorm, so Red Alert 2 and Yuri's Revenge always need it. |
 | `--hidden` | none | Keep the window off the desktop. Used for automated runs; the program exits when the game played ends. |
 | `--mute` | none | Open the sound device but play silence. |
 | `--no-sound` | none | Leave the sound device alone. |
@@ -55,6 +70,12 @@ usage line and exits.
 | `--port` | integer | This program's own network port, for several instances on one machine. |
 | `--at` | `ADDRESS[:PORT]` | Name another machine to find. Repeatable; everyone has to name all the others. With only `--at 127.0.0.1:N` instances talk to each other alone. |
 | `--control` | file | Create an attachment file so an MCP client can drive the game. Requires the `control` feature (on by default). |
+| `--overlay` | none | Show the debug overlay from the start. |
+
+With `--game ra2` or `--game yr` only `--size`, `--seed`, `--skirmish`,
+`--hidden`, `--mute`, `--no-sound`, `--frames` and `--overlay` have an effect.
+The others are accepted and ignored: maps are chosen in the menus, network games
+are set up on the network page, and there are no recordings yet.
 
 Examples:
 
@@ -64,6 +85,10 @@ rets-game "/path/to/Tiberian Sun"
 
 # Skirmish setup at 1280x960 on the Firestorm menu
 rets-game "/path/to/Tiberian Sun" --game firestorm --skirmish --size 1280x960
+
+# Red Alert 2, and Yuri's Revenge on its skirmish setup
+rets-game "/path/to/Red Alert 2" --game ra2
+rets-game "/path/to/Red Alert 2" --game yr --skirmish
 
 # Headless timing run of 600 frames
 rets-game "/path/to/Tiberian Sun" --hidden --mute --frames 600
@@ -89,6 +114,7 @@ the MCP server, the examples and the tests.
 | Variable | Read by | Meaning |
 |---|---|---|
 | `RETS_TS_DIR` | integration tests, `rets-engine-mcp` | The Tiberian Sun or Firestorm folder. Tests that need game data are skipped when it is unset. The MCP server uses it as its game folder. |
+| `RETS_RA2_DIR` | integration tests | A folder with both `RA2.MIX` and `RA2MD.MIX`. Red Alert 2 and Yuri's Revenge tests are skipped without it. |
 | `RETS_SHOTS` | some `rets-engine` tests | A folder in which tests write screenshots. |
 | `RETS_NET_FRAMES` | `rets-engine` network test | Number of frames to play; has a default. |
 | `RETS_ALL_FILMS` | `rets-engine` VQA test | When set, checks every film instead of a sample. |
@@ -108,6 +134,7 @@ The game keeps its files in the game folder, as the original does:
 | `KEYBOARD.INI` | Custom hotkeys, if the player changed them. |
 | `HALLFAME.DAT` | The hall of fame. |
 | `SAVE*.SAV` | Saved games (a file name like `SAVE1A2B.SAV`). |
+| `SAVES/SAVE*.SAV` | Saved games of Red Alert 2 and Yuri's Revenge, which are kept in a folder of their own. |
 
 There is no separate per-user settings directory in the desktop game, so the
 game folder must be writable if you want saves and options to persist.

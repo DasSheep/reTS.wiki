@@ -7,9 +7,9 @@ reTS ships no game assets. At start it is pointed at a folder containing an inst
 | `rets-game <game dir> ...` | First command-line argument. See [Game window](Game-window). |
 | `rets-host` | The embedding host mounts a game folder and passes it to the session. |
 | `rets-engine-mcp` | The `game_dir` argument of the `load_scenario` capability. |
-| Tests | The environment variable `RETS_TS_DIR`; tests that need game files skip when it is unset. |
+| Tests | The environment variable `RETS_TS_DIR`; tests that need game files skip when it is unset. Red Alert 2 and Yuri's Revenge tests use `RETS_RA2_DIR`. |
 
-Red Alert 2 and Yuri's Revenge folders are not mounted: the host refuses them until the port reaches them (planned).
+The sections from *Mount order* to *What is read from where* describe Tiberian Sun and Firestorm. Red Alert 2 and Yuri's Revenge use the same file layer with their own archives, in [their own section](#red-alert-2-and-yuris-revenge).
 
 ## The file layer
 
@@ -44,7 +44,7 @@ Encrypted archive headers are decrypted with the public-key and Blowfish code in
 
 ## Theaters
 
-A map names its theater in its `[Map]` section (`Theater=TEMPERATE` or `SNOW`). The engine mounts the content once to read the map, then mounts again for that map's theater. Two theaters exist today (`Theater::Temperate`, `Theater::Snow`); more are planned with the Red Alert 2 port.
+A map names its theater in its `[Map]` section (`Theater=TEMPERATE` or `SNOW`). The engine mounts the content once to read the map, then mounts again for that map's theater. Tiberian Sun and Firestorm have two theaters (`Theater::Temperate`, `Theater::Snow`). Red Alert 2 and Yuri's Revenge have more, listed below.
 
 ## Firestorm
 
@@ -77,5 +77,24 @@ Each file is applied by the same "addition" routine, so a later file overrides k
 | Player settings | `SUN.INI` and `KEYBOARD.INI` in the folder. |
 | Hall of fame | `HALLFAME.DAT` in the folder. |
 | Saved games, recordings, random-map settings | Files the player chooses or the game folder. |
+
+## Red Alert 2 and Yuri's Revenge
+
+The module is `ra2::content`. A folder that holds `RA2MD.MIX` is opened as Yuri's Revenge by the launchers, and one with only `RA2.MIX` as Red Alert 2; `rets-game` is told with `--game ra2` or `--game yr`. Yuri's Revenge needs the Red Alert 2 archives too, since it mounts both.
+
+| Step | Red Alert 2 | Yuri's Revenge |
+|---|---|---|
+| Language | `LANGUAGE.MIX` | `LANGMD.MIX`, `LANGUAGE.MIX` |
+| Expansion data | `EXPAND99.MIX` down to `EXPAND00.MIX` | `EXPANDMD99.MIX` down to `EXPANDMD00.MIX` |
+| Main archives | `RA2.MIX`, `CACHE.MIX` (cached), `LOCAL.MIX` | `RA2MD.MIX`, `RA2.MIX`, `CACHEMD.MIX` and `CACHE.MIX` (both cached), `LOCALMD.MIX`, `LOCAL.MIX` |
+| Added archives | every `ECACHE*.MIX` (cached), then every `ELOCAL*.MIX` | the same |
+| Art | `CONQUER.MIX`, `CAMEO.MIX` | `CONQMD.MIX`, `GENERMD.MIX`, `GENERIC.MIX`, `ISOGENMD.MIX`, `ISOGEN.MIX`, `CONQUER.MIX`, `CAMEOMD.MIX`, `CAMEO.MIX` |
+| Maps, music, movies | `MAPS*.MIX`, `MULTI.MIX`, `THEME.MIX`, `MOVIES*.MIX` | `MAPSMD*.MIX`, `MULTIMD.MIX`, `THEMEMD.MIX`, `MOVMD*.MIX`; the Red Alert 2 set of maps, music or movies where the folder has none of its own |
+
+As in Tiberian Sun, every installed map and movie archive is mounted, where the original mounts those of the current disc only.
+
+The theaters are temperate, snow and urban in Red Alert 2. Yuri's Revenge adds desert, new urban and lunar. The rules and art files are `RULES.INI` and `ART.INI`, or `RULESMD.INI` and `ARTMD.INI` in Yuri's Revenge. On-screen text comes from `RA2.CSF` or `RA2MD.CSF` (see [CSF string tables](CSF-stringtable-format)), hotkeys from `KEYBOARD.INI` or `KEYBOARDMD.INI`, and settings from `RA2.INI` or `RA2MD.INI`, of which the engine reads only a few keys so far. Saved games go to a `SAVES` folder inside the game folder; they are reTS's own format and cannot be exchanged with the original.
+
+## Writing
 
 The engine never writes into the archives. Import and download tooling (`rets-import`, `rets-content`) prepares a game folder; the engine only reads one.

@@ -1,10 +1,9 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** — implemented in
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** — implemented in
 the reTS engine (alliance bitmask, forming, breaking, the eligibility rule, the
 paranoid coalition, the trigger and network wires). **Firestorm** — same code
 path as Tiberian Sun; no Firestorm-specific difference is known. **Red Alert 2
-and Yuri's Revenge** — not in the reTS engine yet (planned milestone M5); the
-differences listed below are confirmed for those games and are not yet
-confirmed in play. Nothing on this page has been compared against the original
+and Yuri's Revenge** — partly implemented; the differences listed below are
+confirmed for those games, and the last section says which the engine lacks. Nothing on this page has been compared against the original
 game running side by side.*
 
 This page covers how a house stores and tests "is that house my ally", how an
@@ -123,10 +122,12 @@ replaying a recording; the reTS engine has no recordings yet.)
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (planned milestone M5). The reference
-the two games show the same alliance bitmask, forming and breaking
+Partly implemented in the reTS engine: the bitmask, the eligibility rule with its
+Civilian refusal, forming, breaking and the paranoid sweep are in. The
+announcements, the change of the player's sight and the effect on the AI's
+anger are not. The two games have the same alliance bitmask, forming and breaking
 steps, eligibility rule and the same control-mask quirk, with these
-differences (not yet confirmed by play):
+differences (not yet compared in play):
 
 - In multiplayer, no house may ally with a house of the Civilian side
   (an extra refusal after test 1).

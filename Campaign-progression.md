@@ -1,13 +1,11 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** — the variable
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** — the variable
 store (global and local flags, the `[VariableNames]` reader, set/clear,
-trigger events, timer reset) is implemented in the reTS engine. The win flow
-(next-mission choice, carry-over of money, flags and timer) is described from
-the original game and is **not yet implemented in
-the reTS engine**. **Firestorm** — same flow and code; the only difference
-found is the map-select file name. **Red Alert 2 and Yuri's Revenge** — not in
-the reTS engine yet (planned milestone M5); the original game shows the same
-flow with the differences listed in the last section, not yet confirmed in
-play. Nothing here has been compared against the original game running side by
+trigger events, timer reset) and the win flow (next-mission choice, carry-over of money, flags and timer)
+are implemented in the reTS engine. **Firestorm** — same flow and code; the only difference
+found is the map-select file name. **Red Alert 2 and Yuri's Revenge** — partly
+implemented: missions follow one another and carry money, flags and the timer
+over; the co-operative missions are missing. The differences are listed in the
+last section. Nothing here has been compared against the original game running side by
 side.*
 
 This page covers the moment a campaign mission is won: how the next mission is
@@ -17,9 +15,7 @@ voice, or the wider trigger system beyond the cases that touch the flags.
 
 ## What happens when a mission is won
 
-Not yet implemented in the reTS engine (the engine currently ends a campaign
-game at the win itself). In the original, winning a mission runs these steps in
-order:
+Winning a mission runs these steps in order:
 
 1. In a multiplayer game: show the multiplayer score screen and stop. None of
    the campaign steps below run.
@@ -162,10 +158,11 @@ written. A global value lasts across missions only through the carry-over step.
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (planned milestone M5). The reference
-the original game shows the same win flow, the same carry-over of the same five items with
+Partly implemented in the reTS engine: the films around a mission, the score
+screen, the choice of the next mission and the carry-over run; co-operative
+missions do not. The original games have the same win flow, the same carry-over of the same five items with
 the same money formula, the same automatic resolution, and 50 globals in both
-games. Differences seen, not yet confirmed in play:
+games. Differences seen, not yet compared in play:
 
 - Yuri's Revenge has **100** local variables; Red Alert 2 has 50.
 - The map-select file is `MAPSELMD.INI` in Yuri's Revenge (see above).

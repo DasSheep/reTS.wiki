@@ -1,9 +1,8 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** —
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** —
 the two-column routing and the insertion checks are implemented in the reTS
 engine (one point differs from the original; see "Insertion"). **Red Alert 2
-and Yuri's Revenge** — not in the reTS engine yet (planned milestone M5); the
-four-tab routing below is confirmed for those games and is not yet
-confirmed in play. Nothing here has been compared against the original game
+and Yuri's Revenge** — the four-tab routing below is confirmed for those
+games and implemented in the reTS engine. Nothing here has been compared against the original game
 running side by side.*
 
 This page covers how the sidebar decides which strip a buildable item's cameo
@@ -40,7 +39,7 @@ Adding a cameo to a column:
 
 ## Red Alert 2 and Yuri's Revenge: four tabs
 
-Not yet implemented in the reTS engine. Both games have
+Implemented in the reTS engine. Both games have
 four tabs and the same routing for both:
 
 | Tab | Receives |
@@ -71,7 +70,8 @@ Notes:
 - When a cameo is added, the "none" result is not checked: the add routine uses
   it to pick a tab slot directly, so an unrecognised kind must never reach it.
 - The capacity test is the same as in Tiberian Sun: refuse when the tab already
-  holds more than 75; duplicates are refused. The new cameo is then inserted in
+  holds more than 75; duplicates are refused. The reTS engine refuses at 75 here
+  too, a known difference. The new cameo is then inserted in
   sorted position (the sort rule is not covered here), and the tab button is
   enabled. If the sidebar was empty, the tab holding the new cameo becomes the
   active tab.

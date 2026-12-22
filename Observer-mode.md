@@ -1,12 +1,14 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** —
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** —
 no observer mechanism exists in these games, and none
-is implemented in the reTS engine. **Red Alert 2 and Yuri's Revenge** — not in
-the reTS engine yet (planned milestone M5). Everything below is read from the
-those games and is not yet confirmed in play; items marked
+is implemented in the reTS engine. **Red Alert 2 and Yuri's Revenge** — run in the
+reTS engine, but a player cannot join as an observer yet. Everything below
+describes the original games and is not yet compared in play; items marked
 "Yuri's Revenge only" are in that game only. Nothing on this page has
 been compared against the original game running side by side.*
 
-*Not yet implemented in the reTS engine.*
+*Not yet implemented in the reTS engine. A few pieces are in place (observers take no
+start position and no starting units, and Yuri's Revenge's observer panel and clock can be
+drawn), but the lobby offers no observer slot.*
 
 Red Alert 2 and Yuri's Revenge let a player join a multiplayer match as an
 observer: a participant who watches and owns no army. Tiberian Sun and

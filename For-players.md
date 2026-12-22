@@ -1,17 +1,18 @@
-*Last verified against the current release state: 2026-12-15.*
+*Last verified against the current release state: 2026-12-22.*
 
 ## Play in your browser
 
-Tiberian Sun and Firestorm can be played now at
+All four games run at
 **[rets-web.dassheep.tech](https://rets-web.dassheep.tech)**. Nothing to
-install: open the page, add your game data once, and play.
+install: open the page, add your game data once, and play. Tiberian Sun and
+Firestorm are playable in full. Red Alert 2 and Yuri's Revenge are an early
+preview.
 
-1. Open the page and pick **Tiberian Sun**.
-2. Choose **Add game data** and say where your game comes from: the freeware
-   release, a download link you already have, or your own discs or installed
-   game.
-3. Press **Play**. The original menus open, and skirmish and the campaigns
-   play as they did in the original.
+1. Open the page and pick your game.
+2. Choose **Add game data** and say where your game comes from: your own discs
+   or installed game, a download link you already have, or, for Tiberian Sun
+   and Firestorm, the freeware release.
+3. Press **Play**. The original menus open.
 
 reTS keeps the game data in the browser's own storage on your device. It is
 not uploaded anywhere. A browser that runs short of space may clear that
@@ -24,11 +25,22 @@ tablets are being added.
 
 ## What works
 
-Tiberian Sun and Firestorm in the classic mode: skirmish, both campaigns with
-their movies, saving and loading, and random maps. The engine also plays
-network games by IP address, but not yet in the browser. The [Status](https://rets.dassheep.tech/status) page lists what is done and what is left,
-updated from the project's tracker. Red Alert 2 and Yuri's Revenge are not
-playable yet.
+| | Tiberian Sun and Firestorm | Red Alert 2 and Yuri's Revenge (early preview) |
+|---|---|---|
+| Skirmish | Yes | Yes |
+| Campaigns with their movies | Yes | Yes, without the co-operative missions |
+| Saving and loading | Yes | Yes |
+| Random maps | Yes | Yes, without bridges |
+| Network play by IP address | Yes, not yet in the browser | Yes, not yet in the browser |
+| Finding games on a local network | Yes, not yet in the browser | Not yet |
+
+In the Red Alert 2 and Yuri's Revenge preview some sounds and smaller features
+are missing, and play can differ from the original. In the browser it has been
+tested as far as starting a skirmish and moving units; expect rough edges
+beyond that.
+
+The [Status](https://rets.dassheep.tech/status) page lists what is done and what
+is left, updated from the project's tracker.
 
 ## What you need
 
@@ -48,6 +60,6 @@ will be published on the project's
 
 ## Reporting a problem
 
-If something plays differently from the original game, open an
+If something plays differently from the original game, in any of the four, open an
 [issue](https://github.com/DasSheep/reTS/issues) with the map, what you did,
 and what happened. A screenshot or a recording helps.

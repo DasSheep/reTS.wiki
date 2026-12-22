@@ -1,12 +1,12 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** —
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** —
 implemented in the reTS engine. The per-frame checksum was compared with the
 original game's own for 3,000 frames of each of seven missions (Tiberian Sun
 and Firestorm), eleven action scenes and two factory scenes, with no frame
-differing. **Red Alert 2 and Yuri's Revenge** — not in the reTS engine yet
-(planned milestone M5); the original game shows the same algorithm with one
-addition (a sync log), not yet confirmed in play. The network side (sending
-and comparing checksums between machines) is not yet implemented in the reTS
-engine.*
+differing. **Red Alert 2 and Yuri's Revenge** — implemented with the same
+algorithm and one addition (a sync log, partly implemented); in the comparisons
+made so far their checksums part from the original's early in a game. In all
+four games the engine sends the checksum with its orders and reports a machine
+whose game has gone out of sync.*
 
 In a lockstep RTS every machine runs the whole simulation and only commands
 cross the network, so the simulations must stay bit-identical. The engine's
@@ -102,8 +102,8 @@ The checksum tells you that simulations have diverged, not where.
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (planned milestone M5). The reference
-both games use the same fold, the same walk order (infantry,
+Implemented in the reTS engine, apart from most of the sync log's detail. Both
+games use the same fold, the same walk order (infantry,
 vehicles, buildings, layers, logic list, random draw, with no per-house step),
 the same move-flash exception and the same 256-frame history. The only
 difference found is that after computing the checksum the game also records a

@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine. Every draw of the scenario stream (frame, caller, range) was compared with the original over 3,000 frames of each of seven missions (five Tiberian Sun, two Firestorm) and none differed; the per-frame game checksum, which includes the generator, also matched on every compared frame. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); the same three generators with the same constants and range algorithm are confirmed for them. Their save/load handling and in-memory layout are not yet confirmed.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine. Every draw of the scenario stream (frame, caller, range) was compared with the original over 3,000 frames of each of seven missions (five Tiberian Sun, two Firestorm) and none differed; the per-frame game checksum, which includes the generator, also matched on every compared frame. **Red Alert 2 and Yuri's Revenge** use the same three generators with the same constants and range algorithm, implemented in the reTS engine. Their draws do not match the original over a whole game yet: in the comparisons made so far the sequence parts from the original within the first few seconds, because the systems that draw from it are unfinished. How the original saves and loads the generators is not yet confirmed.*
 
 Every deterministic decision the engine makes (scatter, miss chance, crate contents, tie-breaks) comes from a small seedable pseudo-random generator whose output is a pure function of its seed and the number of draws taken since. Give it the same seed and take the same number of values, on any machine, and you get the same numbers. That reproducibility is what the lockstep multiplayer model and replays rely on.
 
@@ -64,14 +64,14 @@ Details worth stating exactly:
 
 ## Cross-version notes
 
-Red Alert 2 and Yuri's Revenge are confirmed to use the same three generators with the same bit counts, the same table size and cursor start values, and the same ranged-draw algorithm. Differences in how those games lay the object out in memory, or whether their save games restore the generator, are not yet confirmed; the reTS engine does not handle those games yet.
+Red Alert 2 and Yuri's Revenge are confirmed to use the same three generators with the same bit counts, the same table size and cursor start values, and the same ranged-draw algorithm. The reTS engine uses them for both games. Whether the original's saved games restore the generator is not yet confirmed.
 
 ## What this page does not claim
 
 - The hash mixer's constants and the exact bit-level mixing are not published here.
 - Save/load: how a saved game restores the two streams is not covered by the reTS engine yet and is not stated here.
 - Which systems draw from which stream beyond the examples above.
-- Anything about Red Alert 2 or Yuri's Revenge behavior in play.
+- That a Red Alert 2 or Yuri's Revenge game draws the same sequence as the original; it does not yet.
 
 ## Corrections
 

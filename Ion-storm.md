@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** share this system; it is implemented in the reTS engine as described here (no retail capture comparison exists for it yet, the presentation parts, the screen static and the palette tinting, are not implemented). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5). Both have a system of the same name that works differently (see [Red Alert 2 and Yuri's Revenge](#red-alert-2-and-yuris-revenge)).*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** share this system; it is implemented in the reTS engine as described here (no retail capture comparison exists for it yet, the presentation parts, the screen static and the palette tinting, are not implemented). **Red Alert 2** and **Yuri's Revenge** are partly implemented. Both have a system of the same name that works differently (see [Red Alert 2 and Yuri's Revenge](#red-alert-2-and-yuris-revenge)).*
 
 The ion storm is a global weather event, not a superweapon. Once started it runs by itself from the game's logic tick: it darkens the map, switches off ion-sensitive units, brings aircraft down, silences the radar, swaps the music, and strikes the ground with lightning.
 
@@ -97,7 +97,7 @@ The stock RULES.INI of Tiberian Sun sets `IonLightningFrequency=10`, `IonLightni
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (milestone M5). Both games have a storm under the same name, but it is a different system: the **Lightning Storm superweapon**, fired for a house at a target cell. It spawns clouds near the target at fixed intervals (`LightningHitDelay`, `LightningScatterDelay`, `LightningCellSpread`, `LightningSeparation`) and each cloud later drops a bolt. It has no per-object survey, no lightning rods and no 2/42/12 percent chances.
+Partly implemented in the reTS engine: the storm's clouds, bolts, damage and timing are in; the deferment's warnings, the radar outage and the screen tint are not. Both games have a storm under the same name, but it is a different system: the **Lightning Storm superweapon**, fired for a house at a target cell. It spawns clouds near the target at fixed intervals (`LightningHitDelay`, `LightningScatterDelay`, `LightningCellSpread`, `LightningSeparation`) and each cloud later drops a bolt. It has no per-object survey, no lightning rods and no 2/42/12 percent chances.
 
 One mechanic carries over: a deferred start counts a warning down by one per frame and, on each multiple of 225 frames, plays an announcement (in RA2/YR only if `LightningPrintText` is set). Whether the other effects listed above (aircraft crashing, radar off, jump jets) apply to the Lightning Storm is not yet confirmed.
 

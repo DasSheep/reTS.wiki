@@ -1,4 +1,4 @@
-`crates/rets-engine/src` holds about 230 modules, one file per concept, all declared public in `lib.rs`. This page groups them by system with one line per module so you can find where a behaviour lives; the [Engine Reference](Engine-Reference) describes the behaviour itself, system by system. Module names are file names under `crates/rets-engine/src/`.
+`crates/rets-engine/src` holds more than 200 modules at its top level, one file per concept, all declared public in `lib.rs`, and more than 200 under `ra2/` for Red Alert 2 and Yuri's Revenge. The tables down to the last section are the Tiberian Sun and Firestorm modules; [Red Alert 2 and Yuri's Revenge](#red-alert-2-and-yuris-revenge) has its own. This page groups them by system with one line per module so you can find where a behaviour lives; the [Engine Reference](Engine-Reference) describes the behaviour itself, system by system. Module names are file names under `crates/rets-engine/src/`.
 
 Two conventions help when reading the code. Every ported behaviour carries a comment citing the original behaviour it reproduces, and a deliberate difference is marked `Deviation:`. Anything not yet ported is marked `Source-gap:`. Objects live in typed lists and are referred to by `ObjRef` (kind plus index); slots are never reused, so a handle to a deleted object finds an empty slot.
 
@@ -14,7 +14,7 @@ Two conventions help when reading the code. Every ported behaviour carries a com
 | `lcw`, `lzo` | The two decompressors used by maps and shapes. |
 | `shapeset`, `pcx`, `palette`, `hsv`, `resource` | Sprite sets read in place, PCX pictures, 256-colour palettes, hue-saturation-value colours, resources read out of the installed program files. |
 | `strings`, `options` | The game's string table; the player's settings kept in `SUN.INI`. |
-| `theater`, `isotype` | The two theaters (temperate, snow) and isometric tile types. |
+| `theater`, `isotype` | The two Tiberian Sun theaters (temperate, snow) and isometric tile types. |
 
 ## Rules and INI
 
@@ -153,3 +153,23 @@ Narrative: [Rendering and presentation](Rendering-and-presentation).
 | `sync`, `random`, `record` | Checksum, the random generators, recordings (see [Game loop and determinism](Game-loop-and-determinism)). |
 | `debugkey` | Debug edits the original had only in its debug build. |
 | `mainloop` | The frame clock (tick length and the frame timer). |
+
+## Red Alert 2 and Yuri's Revenge
+
+These modules are under `crates/rets-engine/src/ra2/`. One set serves both games; `game` says which is running. Many share a name with a Tiberian Sun module but are separate code, because the games differ. The table names the main ones.
+
+| Area | Modules |
+|---|---|
+| Files and text | `content` (archive mount order), `ccini`, `stringtable` (CSF text), `theater` (three theaters in Red Alert 2, six in Yuri's Revenge) |
+| Rules and types | `rules`, `techtype`, `objtype`, `builtype`, `infatype`, `unittype`, `bullettype`, `weapon`, `warhead`, `overtype`, `suprtype` |
+| World and map | `world`, `scenario`, `map`, `cell`, `isotile`, `bridge`, `walls`, `overlay`, `tiberium`, `tibsystem`, `crates` |
+| Random maps | `mapgen/` |
+| Objects | `actors`, `techno`, `foot`, `infantry`, `unit`, `building`, `aircraft`, `animsim`, `slavemgr`, `spawnmgr`, `capturemgr` |
+| Movement and pathfinding | `astar`, `search`, `zone`, `subzone`, `passability`, `occupancy`, `movement`, and the locomotors `drive`, `ship`, `jumpjet`, `rocket`, `teleport`, `tunnel` |
+| Combat | `combat_fire`, `combat_damage`, `prism`, `ebolt`, `temporal`, `parasite`, `radsite`, `superclass`, `specials` |
+| Houses and AI | `house`, `housex`, `ai`, `aieconomy`, `basebuild`, `production`, `team`, `aitrig`, `housecheck` (defeat and victory) |
+| Campaign and triggers | `campaign`, `campaign_world`, `campscor`, `trigger`, `taction`, `scenstart` |
+| Drawing | `tactical`, `scene`, `lighting`, `lightcalc`, `convert`, `palette`, `shrouddraw`, `voxdraw` |
+| Interface | `frontend`, `sidebar`, `strip`, `tab`, `radar`, `mouse`, `uicmnds` (hotkeys), `planmode` (waypoint planning), `diplomacy` |
+| Sound and music | `voc`, `vox`, `theme`, `audiomix` |
+| Network and saves | `net`, `netlobby`, `event`, `gamecrc`, `random`, `saveload` |

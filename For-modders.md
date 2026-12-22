@@ -14,6 +14,12 @@ same rules layering (`RULES.INI`, then `FIRESTRM.INI` for Firestorm, then the
 map's own rules). Maps, rules and art changes that only touch these data files
 are therefore read as the original reads them, including its quirks.
 
+Red Alert 2 and Yuri's Revenge content loads the same way from their own
+archives and files (`RULES.INI` and `ART.INI`, or `RULESMD.INI` and `ARTMD.INI`
+for Yuri's Revenge). Those games are an early preview: a key can be read before
+the behaviour behind it is finished, so a mod that loads may still play
+differently. See [Content loading](Content-loading#red-alert-2-and-yuris-revenge).
+
 The [Engine Reference](Engine-Reference) documents exact behavior that matters
 to modders, for example how [warhead rules](Warhead-rules)
 are read and how [damage](Damage-pipeline) is applied.

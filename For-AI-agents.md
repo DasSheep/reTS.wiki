@@ -33,7 +33,7 @@ generated from the project's tracker. Fields:
 | `milestones[].percent` | number | Share of that milestone's behaviours that are ported. |
 | `milestones[].retailChecks` | object | `{exact, total}`: comparisons with the original game that a tool verified exactly, out of those the milestone needs. |
 | `milestones[].note` | string, optional | Set on a milestone that was done and is being checked again. |
-| `milestones[].parts` | array, optional | `{id, title, state}` for the stages of a milestone, such as `M5a` to `M5e`. |
+| `milestones[].parts` | array, optional | `{id, title, blurb, state, percent, retailChecks}` for the stages of a milestone, such as `M5a` to `M5e`. |
 | `milestones[].waitingOn` | array, optional | Prerequisites the milestone is blocked on. |
 | `m4Items` | array | `{item, state}` for each piece of the playable Tiberian Sun and Firestorm milestone. |
 
@@ -51,7 +51,8 @@ statement is confirmed for. Read it before relying on the page.
 | "Tiberian Sun and Firestorm: implemented in the engine" | The engine does what the page describes. |
 | "compared with the original" or "pixel exact" or "checksum" | A direct comparison with the original game was made, and the page says what was compared. |
 | "implemented ... (no comparison exists yet)" | Implemented, not compared. Do not assume it matches in every case. |
-| "Red Alert 2 and Yuri's Revenge: confirmed" | The behaviour is known for those games, but they are not in the engine yet. |
+| "Red Alert 2 and Yuri's Revenge: confirmed" | The behaviour is known for those games. Whether the engine does it is said separately: "implemented", "partly implemented" or "not yet implemented". |
+| "partly implemented" | The engine does some of what the page describes; the page names what is missing. |
 | "not yet confirmed" | Nothing is assumed from similarity to another game. |
 
 Tiberian Sun and Firestorm are separate profiles; so are Red Alert 2 and Yuri's

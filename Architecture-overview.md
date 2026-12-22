@@ -1,13 +1,28 @@
-reTS is a Rust workspace that reimplements the Tiberian Sun / Firestorm engine (Red Alert 2 and Yuri's Revenge are planned) as a faithful, standalone-playable game. This page lists the crates, says which are live and which are experimental or planned, and shows how one pass of the main loop moves from input to simulation to drawing to sound. The source repository is https://github.com/DasSheep/reTS (pre-release).
+reTS is a Rust workspace that reimplements the engine of Tiberian Sun, Firestorm, Red Alert 2 and Yuri's Revenge as a faithful, standalone-playable game. This page lists the crates, says which are live and which are experimental or planned, and shows how one pass of the main loop moves from input to simulation to drawing to sound. The source repository is https://github.com/DasSheep/reTS (pre-release).
 
 ## Classic core and modern core
 
 | Core | Status | What it is |
 |---|---|---|
-| Classic core | Live. Tiberian Sun and Firestorm play; Red Alert 2 and Yuri's Revenge are refused until the port reaches them | `crates/rets-engine` holds plain Rust state and drawing. It reproduces the original frame for frame: objects are processed one after another in the original's order, and each ported behaviour carries a citation to the original behaviour it reproduces. |
+| Classic core | Live. Tiberian Sun and Firestorm play; Red Alert 2 and Yuri's Revenge run as an early preview | `crates/rets-engine` holds plain Rust state and drawing. It reproduces the original frame for frame: objects are processed one after another in the original's order, and each ported behaviour carries a citation to the original behaviour it reproduces. |
 | Modern core | Planned, on hold; no code exists | A second way to run a game step on top of the same rules, maps and world data. It would decide expensive choices for all objects at once on many threads and then apply them in a fixed order. It would not have to load original saves or play against the original over a network. A GPU renderer is planned to come first. |
 
 Both cores are meant to share the rules, maps, art and nearly all game logic. Only the classic core exists today; every other statement on these pages is about it.
+
+## One engine, two families
+
+All four games are in the one crate, `rets-engine`. Tiberian Sun and Firestorm
+use the modules at the top of the crate. Red Alert 2 and Yuri's Revenge have
+their own world, objects and rules under `ra2/`, and share the parts that are
+the same in both generations and hold no game state: archives and INI files,
+name hashing, fixed-point and trigonometry tables, surfaces and shapes. Red
+Alert 2 and Yuri's Revenge are one body of code: where they differ, the code
+asks which game is running, so one build plays both.
+
+`rets-game` follows the same split. Tiberian Sun and Firestorm run through
+`Game::pass`, described under [How a frame flows](#how-a-frame-flows); Red Alert
+2 and Yuri's Revenge run through `Ra2Host` (`src/ra2host.rs`), which
+`rets-host` also uses for its embedding hosts.
 
 ## Crates
 
@@ -17,7 +32,7 @@ The workspace is defined in `Cargo.toml` (`members`). "Used by the game" means t
 
 | Crate | What it does |
 |---|---|
-| `rets-engine` | The native engine: file layer (MIX archives, INI), rules, world and map, objects, movement, combat, houses and AI, scenarios and triggers, software renderer, sidebar and menus, audio mixer, movies, lockstep network protocol, saved games. See [Engine modules](Engine-modules). |
+| `rets-engine` | The native engine: file layer (MIX archives, INI), rules, world and map, objects, movement, combat, houses and AI, scenarios and triggers, software renderer, sidebar and menus, audio mixer, movies, lockstep network protocol, saved games. Red Alert 2 and Yuri's Revenge live in its `ra2` module. See [Engine modules](Engine-modules). |
 | `rets-engine-derive` | Derive macros (`Keep`, `Renew`) that write and read the engine's saved-game encoding. |
 | `rets-game` | The playable game: a window, menus and one pass of the main loop over `rets-engine`. Also usable without a window. See [Game window](Game-window). |
 | `rets-video` | Shared movie playback: VQA decoding and the BIK video and audio codecs. Used by the engine for movies. |
@@ -34,6 +49,7 @@ The workspace is defined in `Cargo.toml` (`members`). "Used by the game" means t
 | `rets-authoring` | Portable asset-authoring kernels (for example voxels) shared by the workbench tools and MCP. No GUI and no world state. |
 | `rets-import` | Game-data import and setup support shared by the launcher and the embedding hosts (manifests, program data, text decoding). Not game behaviour. |
 | `rets-content` | Game-data fetching: link resolution, resumable verified downloads, data-only unpacking and known-file recognition. Nothing downloaded is executed. |
+| `rets-media` | Converts movies and sounds to modern formats and opens either form, so every reader goes through one door. |
 | `rets-build-identity` | A macro that stamps a binary with the source revision it was compiled from. |
 
 ### Experimental, standalone or planned
@@ -41,6 +57,7 @@ The workspace is defined in `Cargo.toml` (`members`). "Used by the game" means t
 | Crate | Status |
 |---|---|
 | `rets-render` | Prototype modern renderer (presentation only, no simulation state). Its GPU path sits behind the optional `gpu` feature. Not used by the game. |
+| `rets-gpu` | Prototype GPU backend for the engine's draw passes. The software renderer stays the reference. Not used by the game. |
 | `rets-platform` | Trait definitions for host observations shared by the game and tools. No windowing, graphics or audio backend is chosen there. Not used by the game. |
 | `rets-mapgen` | Source-qualified classic map generation plus a separate extensible generation document. Terrain stages without a qualified source return their requirement instead of a map. The engine has its own random-map module. |
 | `rets-net` | IP networking foundation. Makes no claim of full-match compatibility with the original. The game's lockstep protocol lives in `rets-engine`. |
@@ -70,7 +87,7 @@ flowchart TD
 
 ## How a frame flows
 
-One pass of the main loop is `Game::pass` in `rets-game`. It runs on every wake-up of the window, which is at most once per 16 ms tick; a simulation frame runs only when the frame timer says one is due (see [Game loop and determinism](Game-loop-and-determinism)).
+This is the Tiberian Sun and Firestorm path. One pass of the main loop is `Game::pass` in `rets-game`. It runs on every wake-up of the window, which is at most once per 16 ms tick; a simulation frame runs only when the frame timer says one is due (see [Game loop and determinism](Game-loop-and-determinism)).
 
 ```mermaid
 flowchart LR

@@ -5,14 +5,15 @@
 It runs the original games from the player's own game data, and aims to match
 them exactly: the same rules, the same timing, the same quirks.
 
-*Last verified against the current engine and release state: 2026-12-15.*
+*Last verified against the current engine and release state: 2026-12-22.*
 
 > [!TIP]
 > **Play it in your browser**
 >
-> Tiberian Sun and Firestorm can be played in a browser at
+> All four games run in a browser at
 > [rets-web.dassheep.tech](https://rets-web.dassheep.tech), with your own game
-> data. There is no desktop download yet, and the engine source is not yet
+> data: Tiberian Sun and Firestorm in full, Red Alert 2 and Yuri's Revenge as
+> an early preview. There is no desktop download yet, and the engine source is not yet
 > published. See [For players](For-players).
 
 ## What exists today
@@ -22,17 +23,21 @@ them exactly: the same rules, the same timing, the same quirks.
   game: drawing pixel by pixel, the simulation by comparing the full game state
   on every frame of the same recorded matches. The simulation is being checked
   again, with longer games played against the original.
-- **The classic games, playable.** Skirmish and both campaigns from the
+- **Tiberian Sun and Firestorm, playable.** Skirmish and both campaigns from the
   original menus to the score screen, with the sidebar, radar, voices, music
   and movies, saving and loading, random maps, and network play by IP address
   (not yet in the browser).
+- **Red Alert 2 and Yuri's Revenge, as an early preview** on the same engine.
+  Skirmish and the campaigns run from the original menus, with the sidebar,
+  radar, sound, movies, saving and loading, random maps and network play by IP
+  address (not yet in the browser). Parts are missing or unfinished, and no
+  comparison with the original games matches exactly yet. See the
+  [Status](https://rets.dassheep.tech/status) page for what is left.
 - **Play in a browser.** The same engine runs in a web browser at
   [rets-web.dassheep.tech](https://rets-web.dassheep.tech).
 - **Touch screens and any window size** are being added: touch controls for
   phones and tablets, and a sidebar whose size is set apart from the
   battlefield's.
-- **Red Alert 2 and Yuri's Revenge have started** on the same engine. See the
-  [Roadmap](https://rets.dassheep.tech/roadmap).
 
 ## What makes reTS different
 

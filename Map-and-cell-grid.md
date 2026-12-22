@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine; terrain tiles, heights and slopes rendered from it were compared pixel for pixel with the original on whole maps (Tiberian Sun temperate and snow maps, Firestorm maps). The LandType rules and the `[Land]` movement table are implemented and unit tested but have no separate comparison with the original. **Red Alert 2 and Yuri's Revenge** are not in the reTS engine yet (planned milestone M5); the points below marked for them were confirmed for Red Alert 2 and Yuri's Revenge, and anything not mentioned for them is not yet confirmed.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun and Firestorm** are implemented in the reTS engine; terrain tiles, heights and slopes rendered from it were compared pixel for pixel with the original on whole maps (Tiberian Sun temperate and snow maps, Firestorm maps). The LandType rules and the `[Land]` movement table are implemented and unit tested but have no separate comparison with the original. **Red Alert 2 and Yuri's Revenge** are implemented in the reTS engine for the map, its cells and the `[Land]` table, without a comparison with the original; the points below marked for them were confirmed for Red Alert 2 and Yuri's Revenge, and anything not mentioned for them is not yet confirmed.*
 
 The cell grid is the spatial floor of the engine: the array of cells that every unit, building and terrain feature is placed on. This page describes how a coordinate becomes a cell, how a cell reports its floor height, how the engine tests whether a cell is on the map, how each cell derives its **LandType**, and how the `[Land]` rules turn a LandType plus a movement class into a movement cost and a pass/fail.
 
@@ -129,7 +129,7 @@ Rules for every value in Tiberian Sun and Firestorm:
 
 ### Red Alert 2 and Yuri's Revenge
 
-The original Red Alert 2 / Yuri's Revenge differ in how the table is read: the `Winged` column is not read from the INI and is fixed at 1.0, the eighth column is named `FloatBeach` rather than `Creep`, a missing key reads as 1.0, and `Buildable` defaults to false when the section is present but the key is not. Whether anything else differs is not yet confirmed. These games are not in the reTS engine yet.
+The original Red Alert 2 / Yuri's Revenge differ in how the table is read: the `Winged` column is not read from the INI and is fixed at 1.0, the eighth column is named `FloatBeach` rather than `Creep`, a missing key reads as 1.0, and `Buildable` defaults to false when the section is present but the key is not. The reTS engine reads the table this way for both games. Whether anything else differs is not yet confirmed.
 
 ## Passability: how a move is admitted
 
@@ -148,7 +148,7 @@ That last waiver is the whole mechanism by which a bridge over water is walkable
 
 - Movement-zone construction (how a cell's zone is computed) and pathfinding. See A* pathfinding and Cell occupation.
 - Tile index predicates (is this a water tile, a ramp, a bridge) and their theater-dependent edge cases. These were described on an earlier version of this page and have been removed until they are confirmed against the current engine.
-- Anything about Red Alert 2 or Yuri's Revenge in play; they are not in the reTS engine yet.
+- That Red Alert 2 or Yuri's Revenge terrain matches the original in play. Both draw and run in the reTS engine, but no comparison matches exactly yet.
 
 ## Corrections
 

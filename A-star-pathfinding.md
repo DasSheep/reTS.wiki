@@ -1,4 +1,4 @@
-*Last verified: 2026-12-14. Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for pathfinding yet). **Red Alert 2** and **Yuri's Revenge** are not in the engine yet (planned milestone M5); the original A* routine is, as far as it has been compared, the same for both games, apart from one table of the hierarchical planner.*
+*Last verified: 2026-12-14 (Red Alert 2 and Yuri's Revenge: 2026-12-22). Version coverage: **Tiberian Sun** and **Firestorm** are implemented in the reTS engine as described here (no retail capture comparison exists for pathfinding yet). **Red Alert 2** and **Yuri's Revenge** are partly implemented: the cell search, the coarse planner and the smoothing passes are in the engine, the cell-entry tests of units and infantry are incomplete, and nothing has been compared with the original. The original A* routine is, as far as it has been compared, the same for both games, apart from one table of the hierarchical planner.*
 
 This page covers the **cell-level A\* search** that routes a ground unit from one cell to another, plus the coarse "subzone" planner that can constrain it and the smoothing passes that run afterwards. The result is a list of eight-way facings the unit follows.
 
@@ -109,7 +109,7 @@ The node chain is walked from goal to start and written out as facings (0 north,
 
 ## Red Alert 2 and Yuri's Revenge
 
-Not yet implemented in the reTS engine (milestone M5). The original search routine for both games has the same cost table, direction additives, 10,000 cap, 65,527 default limit and retry count as Tiberian Sun; the only difference found is one entry table inside the coarse planner. Other details, such as how movers test cell entry, have not been compared and are not yet confirmed. Firestorm has no differences from Tiberian Sun in this system.
+Partly implemented in the reTS engine: the search, the coarse planner and the smoothing passes are in; the search does not yet look for a blocker that is moving away, and the unit and infantry cell-entry tests have gaps. The original search routine for both games has the same cost table, direction additives, 10,000 cap, 65,527 default limit and retry count as Tiberian Sun; the only difference found is one entry table inside the coarse planner. How movers test cell entry is not yet confirmed. Firestorm has no differences from Tiberian Sun in this system.
 
 ## Corrections
 
