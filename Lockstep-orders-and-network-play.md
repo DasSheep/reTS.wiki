@@ -83,7 +83,7 @@ The sender's current frame is the frame field minus the max ahead byte. A frame 
 | 1, 2 | Power on, power off | 8: object |
 | 3 | Ally or break alliance | 4: house |
 | 4 | Move, attack and other missions | 28 |
-| 5 | The same with formation speed | 36 |
+| 5 | The same with formation speeds, which are carried but ignored | 36 |
 | 6, 7 | Idle, scatter | 8: object |
 | 8 | Surrender | 0 |
 | 9 | Deploy | 8: object |
@@ -113,7 +113,7 @@ The sender's current frame is the frame field minus the max ahead byte. A frame 
 
 A **cell** field is two signed 16-bit values, x then y. An **object or target** is 8 bytes: a 4-byte kind (0 nothing, 11 a map cell, 52 a game object) and a 4-byte value (for a cell `x + 1000 * y`, for an object its unique number). The type-4 data is: object (8), mission number (4), target (8), destination (8). Type 5 adds a speed class (4) and a maximum speed (4). Production type kinds are 3 aircraft, 7 building, 16 infantry, 40 vehicle.
 
-The reTS engine sends types 4 and 5 data without applying the formation speeds, and does not carry out special options or save game.
+The reTS engine does not carry out special options or save game yet.
 
 ## Acknowledgement and resending
 
@@ -127,7 +127,7 @@ The original drops a new packet when a send queue is full, even one that needs a
 
 Every 128 frames each machine issues a processing time order: its average milliseconds per frame since the last one. It also sets its resend delay to the slack time below plus 10 ticks.
 
-The **latency slack** setting (0 to 3) scales the measured response time: by 1, 1.5, 2 or 3. The original sets the slack to 0 when a LAN game starts; the engine starts at 1 and does not do this yet.
+The **latency slack** setting (0 to 3) scales the measured response time: by 1, 1.5, 2 or 3. It is set to 0 when a LAN game starts.
 
 Every 256 frames the first human player's machine issues a timing order, once it has sent at least 5 orders and heard from everyone:
 
