@@ -127,7 +127,7 @@ With the overlay key `ChainReaction=yes`, a blast from a warhead with `Tiberium=
 
 ## Red Alert 2 and Yuri's Revenge
 
-The reTS engine has a separate ore growth and spread system for these games. It uses the same queue design and the same 0.3 growth factor. A spread places stage 3 instead of 5, and ore does not spread, grow or seed onto slopes. Removing stages does not yet put cells back on the growth and spread queues in the engine.
+The reTS engine has a separate ore growth and spread system for these games. It uses the same queue design and the same 0.3 growth factor. A spread places stage 3 instead of 5, and ore does not spread, grow or seed onto slopes. As in Tiberian Sun, a cell mined empty offers its eight neighbours to the spread queue, and a full patch that is only partly removed is not put back on the growth queue.
 
 ## Not covered
 

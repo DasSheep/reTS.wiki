@@ -99,7 +99,7 @@ Targets are chosen like this:
 
 ## Red Alert 2 and Yuri's Revenge
 
-The engine creates and flies projectiles for these games and detonates them with the game's own special effects (radiation, mind control, Ivan bombs, nukes, parasites, temporal weapons, airstrikes, shrapnel). Their airburst differs: nine shots of the `AirburstWeapon`, one at each of the eight neighbouring cells and one at the burst cell, at the weapon's plain `Damage`. The original throws them straight down; the reTS engine currently throws them upward toward the south at a random slant. Other behaviour is not yet confirmed.
+The engine creates and flies projectiles for these games and detonates them with the game's own special effects (radiation, mind control, Ivan bombs, nukes, parasites, temporal weapons, airstrikes, shrapnel). Their airburst differs: nine shots of the `AirburstWeapon`, one at each of the eight neighbouring cells and one at the burst cell, at the weapon's plain `Damage`. They are thrown straight down. Other behaviour is not yet confirmed.
 
 ## Not covered
 

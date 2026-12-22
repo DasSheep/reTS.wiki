@@ -112,7 +112,8 @@ The type keys are `Fearless`, `Fraidycat` and `Doggie` (RULES.INI, default no) a
 The rank thresholds (1 and 2), the gain formula and the `[General]` defaults are the same. Differences:
 
 - Killing an ally gives nothing. A veteran victim is worth double and an elite victim triple.
-- In Yuri's Revenge, types marked `DontScore` give nothing, and experience can pass to an open-topped transport, a missile's launcher or a garrison soldier. The reTS engine does not yet credit the open-topped, missile launcher or garrison cases.
+- In both games the experience of a kill by a launched missile goes to its launcher, if the launcher's type is trainable.
+- In Yuri's Revenge, types marked `DontScore` give nothing. A kill by a passenger of an open-topped transport is credited to the transport if its type is trainable, and a kill from a garrisoned building to the soldier who fired. In Red Alert 2 a passenger keeps its own kills.
 - Infantry fear uses a threshold of 50 (not 10) to lie down or get up, and a per-hit base of 50. A coward hit by an attacker goes to 255 and does not lie down. The reTS engine implements fear for these games; its values have not all been checked here.
 
 ## Not covered

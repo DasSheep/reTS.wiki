@@ -90,7 +90,7 @@ An aircraft plays a random `Explosion` animation (or firestorm sparks). If it is
 
 ## Red Alert 2 and Yuri's Revenge
 
-The engine handles building survivors, vehicle crews with `CrewEscape` and the 5 to half strength range, and kill scoring. Kill scoring differs: victims of allies count 0, and a veteran victim is worth double (elite triple) the points, and Yuri's Revenge types can be marked as not scoring. The original games use the same survivor odds as above, including 1 in 2 after a demolition charge. The engine uses 1 in 3, or 1 in 9 when captured, and does not yet apply the demolition bonus there. Passengers, absorbed units and several special deaths are not yet confirmed.
+The engine handles building survivors, vehicle crews with `CrewEscape` and the 5 to half strength range, and kill scoring. Kill scoring differs: victims of allies count 0, and a veteran victim is worth double (elite triple) the points, and Yuri's Revenge types can be marked as not scoring. The survivor odds are the same as above, including 1 in 2 after a demolition charge. Passengers, absorbed units and several special deaths are not yet confirmed.
 
 ## Not covered
 
