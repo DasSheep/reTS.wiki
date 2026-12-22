@@ -1,4 +1,4 @@
-*Last verified against the current engine and release state: 2026-12-15.*
+*Last verified against the current engine and release state: 2026-12-22.*
 
 > [!CAUTION]
 > **No public authoring surface yet**
@@ -20,9 +20,22 @@ for Yuri's Revenge). Those games are an early preview: a key can be read before
 the behaviour behind it is finished, so a mod that loads may still play
 differently. See [Content loading](Content-loading#red-alert-2-and-yuris-revenge).
 
-The [Engine Reference](Engine-Reference) documents exact behavior that matters
-to modders, for example how [warhead rules](Warhead-rules)
-are read and how [damage](Damage-pipeline) is applied.
+## Where to look things up
+
+The [Engine Reference](Engine-Reference) documents exact behaviour. These pages
+matter most to modders:
+
+| You want to know | Page |
+|---|---|
+| What a key in a unit or building section does | [Object type keys](Object-type-keys) |
+| What a weapon, projectile or warhead key does | [Weapon, projectile and warhead keys](Weapon-projectile-and-warhead-keys), [Warhead rules](Warhead-rules) |
+| What a key in a global section does | [General rules keys](General-rules-keys) |
+| How values are written, and which file wins | [INI files](INI-files), [Rules and art loading order](Rules-and-art-loading-order) |
+| How damage is worked out | [Damage pipeline](Damage-pipeline) |
+| What a trigger event or action number does | [Trigger events](Trigger-events), [Trigger actions](Trigger-actions) |
+| What a team script step does | [Script actions](Script-actions), [Teams and task forces](Teams-and-task-forces) |
+| How animations and particles are set up | [Animations](Animations), [Particle systems](Particle-systems) |
+| How terrain tiles and voxels are stored | [Theaters and terrain tiles](Theaters-and-terrain-tiles), [Voxel models](Voxel-models) |
 
 ## Planned
 
