@@ -105,7 +105,6 @@ The type keys are `Fearless`, `Fraidycat` and `Doggie` (RULES.INI, default no) a
 
 ## Gaps in the reTS engine
 
-- The original counts the free unit or pad aircraft in the value of a destroyed building. The engine uses the building's price alone, so such a kill gives less experience (and score).
 - In the original a building type with `Trainable=yes` can gain experience. The engine gives buildings none.
 
 ## Red Alert 2 and Yuri's Revenge

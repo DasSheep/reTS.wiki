@@ -37,7 +37,7 @@ When the current score ends and another is wanted:
 ## Changing scores
 
 - **Queueing** a score records it as next and fades the current one out over 60 fade steps. Fade steps run 40 times a second, so this takes about 1.5 seconds, not the 1 second the number suggests. A request already waiting is not replaced, except by "no music".
-- In the original a score that has faded to silence is stopped, so the next one starts right after the fade. The reTS engine does not do this yet: the faded score runs unheard to its end before the next begins.
+- A score that has faded to silence is stopped, so the next one starts right after the fade.
 - **Playing** a score starts it at once.
 - With music volume at 0, requests are ignored and nothing new starts.
 - When the game window loses focus the score stops and starts again from the beginning afterwards.

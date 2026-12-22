@@ -39,8 +39,6 @@ A look counts for the player if the object is the player's, an ally's (`AllyReve
 
 An aircraft with `Sight=0` in a fog game lifts the fog over `AircraftFogReveal` cells (default 6), but only where the shroud is already gone.
 
-**Engine difference:** the reTS engine lets a flying soldier look even while hovering still.
-
 ## Other reveals
 
 - **Being shot at from the dark.** When an object the player cannot see (never discovered, or under shroud or fog) fires at something of the player's, a radius of 2 around the shooter is revealed. The reTS engine also does this when the target belongs to a human ally.
