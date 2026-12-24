@@ -5,7 +5,7 @@
 It runs the original games from the player's own game data, and aims to match
 them exactly: the same rules, the same timing, the same quirks.
 
-*Last verified against the current engine and release state: 2026-12-22.*
+*Last verified against the current engine and release state: 2026-12-24.*
 
 > [!TIP]
 > **Play it in your browser**
@@ -25,19 +25,20 @@ them exactly: the same rules, the same timing, the same quirks.
   again, with longer games played against the original.
 - **Tiberian Sun and Firestorm, playable.** Skirmish and both campaigns from the
   original menus to the score screen, with the sidebar, radar, voices, music
-  and movies, saving and loading, random maps, and network play by IP address
-  (not yet in the browser).
+  and movies, saving and loading, random maps, network play (in the browser
+  too) and mods.
 - **Red Alert 2 and Yuri's Revenge, as an early preview** on the same engine.
-  Skirmish and the campaigns run from the original menus, with the sidebar,
-  radar, sound, movies, saving and loading, random maps and network play by IP
-  address (not yet in the browser). Parts are missing or unfinished, and no
+  Skirmish, the campaigns and co-operative missions run from the original menus, with the sidebar,
+  radar, sound, movies, fog of war, saving and loading, random maps and network play
+  (not yet in the browser). Parts are missing or unfinished, and no
   comparison with the original games matches exactly yet. See the
   [Status](https://rets.dassheep.tech/status) page for what is left.
 - **Play in a browser.** The same engine runs in a web browser at
   [rets-web.dassheep.tech](https://rets-web.dassheep.tech).
-- **Touch screens and any window size** are being added: touch controls for
-  phones and tablets, and a sidebar whose size is set apart from the
-  battlefield's.
+- **Modern mode, as a preview** for Tiberian Sun and Firestorm in the browser: new
+  menus over a live battle, skirmishes on a new multicore simulation drawn by the
+  graphics card, and a touch screen for phones and tablets. The classic mode
+  also has touch controls and a sidebar whose size is set apart from the battlefield's.
 
 ## What makes reTS different
 
@@ -47,8 +48,8 @@ them exactly: the same rules, the same timing, the same quirks.
   engine reads the game's own data files.
 - **One engine, distinct games.** Tiberian Sun, Firestorm, Red Alert 2 and
   Yuri's Revenge share what they really share, and keep their real differences.
-- **Modern mode comes after fidelity.** Larger maps, more players and multicore
-  simulation are planned on top of the faithful engine, as a separate option.
+- **Modern mode is separate.** The classic mode stays faithful. Modern mode has a
+  simulation of its own; larger maps and more players are planned for it.
 
 ## How these docs are organised
 

@@ -5,9 +5,9 @@ reTS is a Rust workspace that reimplements the engine of Tiberian Sun, Firestorm
 | Core | Status | What it is |
 |---|---|---|
 | Classic core | Live. Tiberian Sun and Firestorm play; Red Alert 2 and Yuri's Revenge run as an early preview | `crates/rets-engine` holds plain Rust state and drawing. It reproduces the original frame for frame: objects are processed one after another in the original's order, and each ported behaviour carries a citation to the original behaviour it reproduces. |
-| Modern core | Planned, on hold; no code exists | A second way to run a game step on top of the same rules, maps and world data. It would decide expensive choices for all objects at once on many threads and then apply them in a fixed order. It would not have to load original saves or play against the original over a network. A GPU renderer is planned to come first. |
+| Modern core | Started December 2026; preview of Tiberian Sun and Firestorm skirmishes | `crates/rets-core` holds a world and unit logic of its own, one base for Tiberian Sun and Red Alert 2 content. All objects decide at once, on many threads, from the world as it was at the start of the step; the results are applied in a fixed order, so they are the same on any number of threads. It does not load original saves or play against the original over a network. |
 
-Both cores are meant to share the rules, maps, art and nearly all game logic. Only the classic core exists today; every other statement on these pages is about it.
+Both cores share the game's files, formats and verified formulas, not the world or the order of work. Unless a page says otherwise, everything in this wiki is about the classic core.
 
 ## One engine, two families
 
@@ -37,7 +37,7 @@ The workspace is defined in `Cargo.toml` (`members`). "Used by the game" means t
 | `rets-game` | The playable game: a window, menus and one pass of the main loop over `rets-engine`. Also usable without a window. See [Game window](Game-window). |
 | `rets-video` | Shared movie playback: VQA decoding and the BIK video and audio codecs. Used by the engine for movies. |
 | `rets-formats` | File-format parsers and loaders (archives, INI, string tables, sprites and voxels). A dependency of the engine and several tools. |
-| `rets-compat-vinifera` | Experimental. Early compatibility scaffold for the Vinifera extension of Tiberian Sun; a few aircraft features are connected to sessions, no importer and no qualified profile exist. |
+| `rets-compat-vinifera` | The features of Vinifera 1.1.0.0 for Tiberian Sun, written independently, each behind a switch that is off in the classic game. |
 | `rets-control` | Capabilities over a running world (read-only queries and player orders), written once for headless MCP sessions and for a game started with `--control`. |
 
 ### Live: hosts and tooling
@@ -52,17 +52,28 @@ The workspace is defined in `Cargo.toml` (`members`). "Used by the game" means t
 | `rets-media` | Converts movies and sounds to modern formats and opens either form, so every reader goes through one door. |
 | `rets-build-identity` | A macro that stamps a binary with the source revision it was compiled from. |
 
+### Modern mode (preview)
+
+| Crate | What it does |
+|---|---|
+| `rets-core` | The modern simulation: decide, commit, resolve, settle; rules in layers. |
+| `rets-script` | WebAssembly scripts for mods, with a limit on their work. |
+| `rets-ground`, `rets-match` | Hand the original maps to the modern core, and play a skirmish on it. |
+| `rets-snapshot`, `rets-gpu` | A plain-data picture of a world after a step, and the GPU renderer that draws it. Used in the browser. |
+| `rets-instance` | Several games side by side, such as the battle behind the menus. |
+| `rets-frontend-ui`, `rets-ui-kit` | The modern menus' layout and input, and the vector interface art. |
+| `rets-accuracy` | Runs the same trials on both cores and compares the numbers. |
+
 ### Experimental, standalone or planned
 
 | Crate | Status |
 |---|---|
 | `rets-render` | Prototype modern renderer (presentation only, no simulation state). Its GPU path sits behind the optional `gpu` feature. Not used by the game. |
-| `rets-gpu` | Prototype GPU backend for the engine's draw passes. The software renderer stays the reference. Not used by the game. |
 | `rets-platform` | Trait definitions for host observations shared by the game and tools. No windowing, graphics or audio backend is chosen there. Not used by the game. |
 | `rets-mapgen` | Source-qualified classic map generation plus a separate extensible generation document. Terrain stages without a qualified source return their requirement instead of a map. The engine has its own random-map module. |
 | `rets-net` | IP networking foundation. Makes no claim of full-match compatibility with the original. The game's lockstep protocol lives in `rets-engine`. |
 | `rets-session-policy` | Pure checks for official solo commands. |
-| `rets-online`, `rets-online-server`, `rets-online-client` | Online services: accounts, chat, game rooms and stats (core, server and game-side client). Not part of the desktop game binary. |
+| `rets-online`, `rets-online-server`, `rets-online-client` | Online services: accounts, chat, game rooms and stats (core, server and game-side client). The client part is behind the Internet menu of Tiberian Sun and Firestorm. |
 | `rets-wdt` | Asset-free World Domination Tour domain and map-generator handoff. |
 
 The older emulated stack (`rets-sim`, `rets-rules`, `rets-quirks`, `rets-frontend` and the classic client) was retired on 2026-12-13 and is not part of the workspace.

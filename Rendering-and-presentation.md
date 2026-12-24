@@ -54,4 +54,4 @@ On Windows the game asks the system for fonts through GDI (`rets-game::systext`)
 
 ## GPU renderer
 
-A GPU renderer is planned and exists only as a prototype in the `rets-render` crate: it takes a prepared scene (images with placements), has telemetry for frame times and a `wgpu` backend behind the optional `gpu` feature. It is presentation-only, receives no simulation state and is not used by `rets-game` or `rets-host`. The planned modern core would adopt it first (see [Architecture overview](Architecture-overview)).
+`rets-gpu` draws a running Tiberian Sun or Firestorm game with the graphics card, from a read-only snapshot (`rets-snapshot`) that either core can fill. It is used in the browser's Modern mode and for the battle behind its menus. The software renderer stays the reference, and terrain and vehicle models are checked to come out the same. The desktop game and Red Alert 2 still draw in software. The older `rets-render` crate is a prototype and is not used.

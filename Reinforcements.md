@@ -47,7 +47,7 @@ A team whose task force has a single `DSHP` entry is a dropship delivery, up to 
 
 ## Red Alert 2 and Yuri's Revenge
 
-An early preview, much simpler than the original. Units appear around the waypoint (or the middle of the house's map edge) and guard; a script with no lines gets a guard step; `Droppod=yes` sends a paradrop plane. Transport loading, edge scanning and veterancy are not yet confirmed.
+An early preview. Reinforcements come in from their map edge, with passengers aboard their transports, and start their script on arrival; `Droppod=yes` sends a paradrop plane, and chrono reinforcements arrive by teleport. This has not been compared with the original step by step.
 
 ## Not covered
 

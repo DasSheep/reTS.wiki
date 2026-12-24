@@ -1,4 +1,4 @@
-*Last verified against the current release state: 2026-12-22.*
+*Last verified against the current release state: 2026-12-24.*
 
 ## Play in your browser
 
@@ -21,26 +21,50 @@ installed as an app, which keeps its own storage and starts without a network
 connection.
 
 Use a current browser: reTS draws with WebGPU. Touch controls for phones and
-tablets are being added.
+tablets are there, but have been tried mostly in simulators.
 
 ## What works
 
 | | Tiberian Sun and Firestorm | Red Alert 2 and Yuri's Revenge (early preview) |
 |---|---|---|
 | Skirmish | Yes | Yes |
-| Campaigns with their movies | Yes | Yes, without the co-operative missions |
+| Campaigns with their movies | Yes | Yes, with the co-operative missions |
 | Saving and loading | Yes | Yes |
-| Random maps | Yes | Yes, without bridges |
-| Network play by IP address | Yes, not yet in the browser | Yes, not yet in the browser |
-| Finding games on a local network | Yes, not yet in the browser | Not yet |
+| Random maps | Yes | Yes |
+| Network play by IP address | Yes, on the desktop | Yes, on the desktop |
+| Finding games on a local network | Yes; in the browser through a relay server | Yes, not yet in the browser |
+| Internet menu (login, lobby, games) | Yes | Not yet |
+| World Domination Tour | Yes, Firestorm | |
+| Mods | Yes, see below | Not yet |
+| Modern mode | Preview, see below | Not yet |
 
-In the Red Alert 2 and Yuri's Revenge preview some sounds and smaller features
-are missing, and play can differ from the original. In the browser it has been
-tested as far as starting a skirmish and moving units; expect rough edges
-beyond that.
+In the Red Alert 2 and Yuri's Revenge preview some features
+are missing, and play can differ from the original. A saved game may not load in a
+later version. Expect rough edges.
+
+Network games have been tried between two programs or browsers, not yet with players in
+different homes.
 
 The [Status](https://rets.dassheep.tech/status) page lists what is done and what
 is left, updated from the project's tracker.
+
+## Modern mode
+
+Pick Tiberian Sun or Firestorm and choose **Modern** on the start page. It opens
+new menus over a live battle and plays skirmishes on a new simulation. On a phone or
+tablet you get a screen made for thumbs, which plays on the classic engine for now.
+Campaigns, saved games and network games run on the classic engine in either mode. Aircraft
+that return to reload, superweapons and transports are not in Modern skirmishes yet.
+
+## Mods for Tiberian Sun and Firestorm
+
+Open **Mods** on the start page. Add a mod from an archive, or download a listed one from
+its author's own server. Each mod version keeps its own saved games. The programs inside a mod are never run: reTS has
+the features of Vinifera 1.1.0.0 and the changes of ts-patches built in. If a mod needs
+something else, the page says so and lets you ask for it.
+
+Without a mod, **Vinifera features** in Settings turns those features on for the
+plain games. It is off unless you choose it.
 
 ## What you need
 

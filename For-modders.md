@@ -1,9 +1,10 @@
-*Last verified against the current engine and release state: 2026-12-22.*
+*Last verified against the current engine and release state: 2026-12-24.*
 
 > [!CAUTION]
 > **No public authoring surface yet**
 >
-> There is no desktop build or modding API yet. This page separates what the
+> Existing mods for Tiberian Sun and Firestorm can be played in the browser. There is no
+> desktop build or modding API yet. This page separates what the
 > engine already reads from what is planned.
 
 ## What the engine reads today
@@ -19,6 +20,20 @@ archives and files (`RULES.INI` and `ART.INI`, or `RULESMD.INI` and `ARTMD.INI`
 for Yuri's Revenge). Those games are an early preview: a key can be read before
 the behaviour behind it is finished, so a mod that loads may still play
 differently. See [Content loading](Content-loading#red-alert-2-and-yuris-revenge).
+
+## Mods made for the original games
+
+The **Mods** page of the browser version takes in a Tiberian Sun or Firestorm mod from an
+archive, or downloads a listed one from its author's server (see
+[For players](For-players#mods-for-tiberian-sun-and-firestorm)).
+
+- **Vinifera:** the version a mod was built with is recognised. The features of 1.1.0.0 are ported, each with a switch of its own;
+  seventeen test matches equal the real Vinifera on every frame.
+- **ts-patches:** the changes in a mod's own game program are recognised by reading it, never by running it. Every change that applies to reTS is ported.
+- **Skirmish options and missions** set up for a mod's own client are read from its INI files.
+- **Not yet:** mods for Red Alert 2 and Yuri's Revenge, Ares, Phobos, RAR archives, and co-op maps of a mod's client.
+
+Few mods have been tried so far. Please report what differs.
 
 ## Where to look things up
 
@@ -39,13 +54,10 @@ matter most to modders:
 
 ## Planned
 
-- **Data-file mods first.** Mods that change rules, art and maps are the target
-  for the first releases.
-- **Community engine extensions.** Some improvements from widely used community
-  extensions are being added as opt-in options; full compatibility with the
-  larger extension projects is a long-term goal, not a promise.
-- **Scripting and tools.** Native scripting, a map editor and asset tools are
-  planned on top of the engine, after the classic games are complete.
+- **Community engine extensions for Yuri's Revenge,** such as Ares and Phobos.
+- **Mods for Modern mode.** Rules in layers and sandboxed WebAssembly scripts work in the
+  modern core, but a match started from the game takes no mods yet.
+- **Tools.** A map editor and asset tools.
 
 ## Principles
 
